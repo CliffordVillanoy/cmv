@@ -45,7 +45,7 @@ Limits found in the Cloudflare docs (checked 2026-12-03):
 
 - Owner: the user's own GitHub account (`cliffordvillanoy`). Private contributions only appear in the calendar for the token owner's own data, and only if "Include private contributions on my profile" is on (Profile settings).
 - Type: fine-grained PAT, resource owner = user, **no repository permissions**, expiry 90 days (user's choice up to 1 year), name `portfolio-contributions`. Contribution calendar needs no scopes beyond a valid token; if GraphQL returns only public data, a classic PAT with `read:user` is the fallback. Test with a real token and record which total appears (826 private vs 632 public).
-- Only the user creates and pastes it. I never see it. Store with `wrangler pages secret put GITHUB_TOKEN` or the dashboard.
+- Only the user creates and pastes it. I never see it. Store it in the Cloudflare dashboard (no wrangler, D-29).
 
 ## Order of work
 

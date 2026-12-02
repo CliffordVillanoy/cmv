@@ -2,9 +2,9 @@
 
 Draft (DEV-006). Fill in real names and URLs after the repo and Pages project exist. See `DEV-006-plan.md` for the reasons behind each choice.
 
-## Tooling rule (D-28)
+## Tooling rule (D-28, D-29)
 
-No global installs. `wrangler` runs through `npx` from the project-local dev dependency (added by DEV-004). npm cache lives in `.npm-cache` via the project `.npmrc`. Downloads go to `downloads/`.
+No global installs and no `wrangler` anywhere. Deploys and secrets go through Cloudflare Pages Git integration and the Cloudflare dashboard. npm cache lives in `.npm-cache` via the project `.npmrc`. Downloads go to `downloads/`.
 
 ## How deploys happen
 
@@ -17,11 +17,7 @@ No global installs. `wrangler` runs through `npx` from the project-local dev dep
 Do this before the token expires, or at once if it may have leaked.
 
 1. GitHub, Settings, Developer settings, fine-grained tokens: create a new token (same name, no repository permissions, new expiry). Revoke the old one after step 4.
-2. Set the new value as the secret, for production and preview:
-   ```powershell
-   npx wrangler pages secret put GITHUB_TOKEN --project-name <project>
-   ```
-   Paste the token at the prompt. For preview add `--env preview`. Or use the dashboard: Workers & Pages, project, Settings, Variables and Secrets.
+2. In the Cloudflare dashboard: Workers & Pages, project, Settings, Variables and Secrets. Edit `GITHUB_TOKEN` (encrypted) and paste the new value, for both Production and Preview.
 3. Redeploy so the Function sees it (secrets apply to the next deployment): retry the latest deployment or push a commit.
 4. Check `https://<project>.pages.dev/api/contributions` returns JSON with a `total`, then revoke the old token.
 5. Put the new expiry date in your calendar.
