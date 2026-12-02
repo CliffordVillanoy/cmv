@@ -1,0 +1,130 @@
+/* CMV Portfolio final design tokens. UX-002. Copy into DEV-001 as-is.
+   Light is the default set; dark applies through [data-theme="dark"] or system preference. */
+
+:root {
+  color-scheme: light dark;
+
+  /* color: light */
+  --color-bg: #FDFDFD;
+  --color-surface: #F3F5F8;
+  --color-text: #1B2A41;
+  --color-muted: #4A5B72;
+  --color-accent: #2B5A8C;
+  --color-accent-contrast: #FDFDFD;
+  --color-border: #DCE1E9;
+  --color-tooltip-bg: #1B2A41;
+  --color-tooltip-text: #FDFDFD;
+
+  /* contribution graph ramp, level 0 (no activity) to 4 (most) */
+  --graph-0: #DDE1E6;
+  --graph-1: #B3C3D5;
+  --graph-2: #7F9BB9;
+  --graph-3: #5379A2;
+  --graph-4: #2B5A8C;
+
+  /* shadow: offset plus soft blur */
+  --shadow-sm: 0 1px 2px rgb(27 42 65 / 0.07), 0 4px 12px rgb(27 42 65 / 0.07);
+  --shadow-md: 0 2px 4px rgb(27 42 65 / 0.07), 0 12px 28px rgb(27 42 65 / 0.10);
+  --shadow-tooltip: 0 2px 4px rgb(27 42 65 / 0.20), 0 8px 20px rgb(27 42 65 / 0.20);
+
+  /* type */
+  --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fs-xs: 0.8125rem;    /* 13 */
+  --fs-sm: 1rem;         /* 16 base */
+  --fs-md: 1.25rem;      /* 20 */
+  --fs-lg: 1.5625rem;    /* 25 */
+  --fs-xl: 1.9375rem;    /* 31 */
+  --fs-2xl: 2.4375rem;   /* 39 */
+  --fs-hero: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); /* 32 to 52 */
+  --lh-body: 1.6;
+  --lh-heading: 1.2;
+  --lh-tight: 1.05;
+  --tracking-hero: -0.025em;
+  --tracking-heading: -0.012em;
+  --tracking-wordmark: 0.1em;
+  --measure: 68ch;
+
+  /* space, 8px grid */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+  --section-pad: clamp(4rem, 3rem + 5vw, 7rem);
+
+  /* shape and layout */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --content-max: 1120px;
+  --gutter: 1.5rem;
+  --nav-height: 64px;
+  --target-min: 44px;
+  --icon-size: 1.25rem;
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+
+  /* motion */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #2B2D42;
+  --color-surface: #383A4D;
+  --color-text: #FFFFFF;
+  --color-muted: #B9C0D0;
+  --color-accent: #7DB2E6;
+  --color-accent-contrast: #2B2D42;
+  --color-border: #4D4F60;
+  --color-tooltip-bg: #FFFFFF;
+  --color-tooltip-text: #2B2D42;
+  --graph-0: #4C4E5F;
+  --graph-1: #4E607E;
+  --graph-2: #6080A6;
+  --graph-3: #6F9AC7;
+  --graph-4: #7DB2E6;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30), 0 4px 12px rgb(0 0 0 / 0.25);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 28px rgb(0 0 0 / 0.35);
+  --shadow-tooltip: 0 2px 4px rgb(0 0 0 / 0.40), 0 8px 20px rgb(0 0 0 / 0.40);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #2B2D42;
+    --color-surface: #383A4D;
+    --color-text: #FFFFFF;
+    --color-muted: #B9C0D0;
+    --color-accent: #7DB2E6;
+    --color-accent-contrast: #2B2D42;
+    --color-border: #4D4F60;
+    --color-tooltip-bg: #FFFFFF;
+    --color-tooltip-text: #2B2D42;
+    --graph-0: #4C4E5F;
+    --graph-1: #4E607E;
+    --graph-2: #6080A6;
+    --graph-3: #6F9AC7;
+    --graph-4: #7DB2E6;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30), 0 4px 12px rgb(0 0 0 / 0.25);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 28px rgb(0 0 0 / 0.35);
+    --shadow-tooltip: 0 2px 4px rgb(0 0 0 / 0.40), 0 8px 20px rgb(0 0 0 / 0.40);
+  }
+}
+
+@media (min-width: 768px) { :root { --gutter: 2rem; } }
+@media (min-width: 1200px) { :root { --gutter: 3rem; } }
+
+/* reduced motion: durations go to 0, no scroll animation */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+:root[data-motion="reduce"] { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMV component states (UX-002)</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { padding-block: var(--space-5); }
+  .sheet { display: grid; gap: var(--space-6); }
+  .sheet h1 { font-size: var(--fs-xl); letter-spacing: var(--tracking-heading); }
+  .sheet h2 { font-size: var(--fs-md); font-weight: var(--fw-semibold); margin-bottom: var(--space-3); }
+  .row { display: flex; min-width: 0; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .cell { min-width: 0; max-width: 100%; display: grid; gap: var(--space-1); justify-items: start; }
+  .cap { font-size: var(--fs-xs); color: var(--color-muted); max-width: 26ch; }
+  .demo-cert { width: min(19rem, 100%); }
+  .demo-proj { width: min(34rem, 100%); }
+  .menu-demo .menu-panel { display: block; position: static; opacity: 1; transform: none; visibility: visible; width: 20rem; max-width: 100%; }
+  .graph-demo { width: min(36rem, 100%); margin: 0; }
+</style>
+</head>
+<body class="no-motion">
+<main class="wrap sheet">
+  <h1>Component states</h1>
+
+  <section><h2>Nav link</h2><div class="row">
+    <div class="cell"><a class="nav-link" href="#">Projects</a><span class="cap">default</span></div>
+    <div class="cell"><a class="nav-link is-hover" href="#">Projects</a><span class="cap">hover: text color shifts toward accent, nothing else</span></div>
+    <div class="cell"><a class="nav-link is-focus" href="#">Projects</a><span class="cap">focus-visible, 3px offset ring</span></div>
+    <div class="cell"><a class="nav-link is-active" href="#">Projects</a><span class="cap">active (pressed)</span></div>
+    <div class="cell"><a class="nav-link" href="#" aria-current="true">Role</a><span class="cap">current section</span></div>
+  </div></section>
+
+  <section><h2>Theme toggle and menu button</h2><div class="row">
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Switch to dark theme">{{icon:sun}}</button><span class="cap">light theme shows sun, label "Switch to dark theme"</span></div>
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Switch to light theme">{{icon:moon}}</button><span class="cap">dark theme shows moon, label "Switch to light theme"</span></div>
+    <div class="cell"><button class="icon-btn is-hover" type="button" aria-label="Switch theme">{{icon:sun}}</button><span class="cap">hover: no change</span></div>
+    <div class="cell"><button class="icon-btn is-focus" type="button" aria-label="Switch theme">{{icon:sun}}</button><span class="cap">focus-visible</span></div>
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Open menu">{{icon:menu}}</button><span class="cap">menu closed</span></div>
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Close menu">{{icon:x}}</button><span class="cap">menu open</span></div>
+  </div></section>
+
+  <section class="menu-demo"><h2>Mobile menu (open)</h2><div class="row">
+    <div class="cell"><div class="menu-panel open"><a href="#">Role</a><a href="#" aria-current="true">Projects</a><a href="#">About</a><a href="#">Contact</a></div><span class="cap">44px rows, current section in accent. Esc or link tap closes; focus returns to the menu button.</span></div>
+  </div></section>
+
+  <section><h2>Verify button</h2><div class="row">
+    <div class="cell"><a class="btn" href="#">Verify</a><span class="cap">default</span></div>
+    <div class="cell"><a class="btn is-hover" href="#">Verify</a><span class="cap">hover, accent fill</span></div>
+    <div class="cell"><a class="btn is-focus" href="#">Verify</a><span class="cap">focus-visible</span></div>
+    <div class="cell"><a class="btn is-active" href="#">Verify</a><span class="cap">active, scale 0.97</span></div>
+    <div class="cell"><a class="btn" aria-disabled="true" role="link" href="#">Verify</a><span class="cap">disabled: no verify URL yet; muted, not focusable by pointer</span></div>
+  </div></section>
+
+  <section><h2>Certification card</h2><div class="row">
+    <div class="cell"><div class="cert demo-cert"><span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="var(--color-accent)"/></svg></span><p class="cert-title">Test Automation Fundamentals</p><p class="cert-provider">Example Academy</p><a class="btn" href="#">Verify</a></div><span class="cap">default</span></div>
+    <div class="cell"><div class="cert demo-cert is-hover"><span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="var(--color-accent)"/></svg></span><p class="cert-title">Test Automation Fundamentals</p><p class="cert-provider">Example Academy</p><a class="btn" href="#">Verify</a></div><span class="cap">hover: lift 2px, deeper shadow</span></div>
+    <div class="cell"><div class="cert demo-cert"><span class="cert-logo initials" aria-hidden="true">SI</span><p class="cert-title">Foundations of Software Quality Assurance, Test Design and Exploratory Testing Techniques</p><p class="cert-provider">Sample Institute with a Very Long Provider Name</p><a class="btn" href="#">Verify</a></div><span class="cap">missing logo (initials fallback) and long title: wraps, no overflow</span></div>
+  </div></section>
+
+  <section><h2>Project item and status tags</h2><div class="row">
+    <div class="cell"><article class="proj demo-proj"><div class="proj-head"><h3 class="proj-name">Release Readiness Tracker</h3><span class="status">Ongoing</span></div><p class="muted">Turns test runs, open defects and coverage into one go or no-go view.</p><ul class="chips"><li class="chip">TypeScript</li><li class="chip">Playwright</li></ul><div class="proj-links"><a class="link-icon" href="#">{{fill:github}}Repo</a><a class="link-icon" href="#">{{icon:external-link}}Demo</a></div></article><span class="cap">with repo and demo links</span></div>
+    <div class="cell"><article class="proj demo-proj"><div class="proj-head"><h3 class="proj-name">Regression Suite Starter Kit for Web and Mobile Teams With a Very Long Project Name</h3><span class="status soon">Coming soon</span></div><p class="muted">Template repository with page objects, fixtures and a CI workflow.</p><ul class="chips"><li class="chip">Playwright</li></ul></article><span class="cap">no links, long name wraps, status is plain text, no border or dot</span></div>
+  </div></section>
+
+  <section><h2>Contact links</h2><div class="row">
+    <div class="cell"><a class="contact-link" href="#">{{linkedin}}LinkedIn</a><span class="cap">default</span></div>
+    <div class="cell"><a class="contact-link is-hover" href="#">{{fill:gmail}}Gmail</a><span class="cap">hover</span></div>
+    <div class="cell"><a class="contact-link is-focus" href="#">{{fill:gmail}}Gmail</a><span class="cap">focus-visible</span></div>
+  </div></section>
+
+  <section><h2>Contribution graph</h2><div class="row">
+    <div class="cell"><div class="graph graph-demo" style="padding:var(--space-3)"><div class="graph-grid" style="grid-template-columns:auto repeat(10,minmax(0,1fr));width:100%" id="demo-grid"></div><div class="graph-foot"><span class="legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div><div class="tip show" style="left:7rem;top:5.4rem">4 contributions on Dec 2</div></div><span class="cap">5 levels, legend, tooltip with exact count</span></div>
+    <div class="cell"><div class="graph graph-demo"><div class="graph-empty"><p>Contribution data is unavailable right now.</p><a class="link-icon" href="#">{{fill:github}}See activity on GitHub</a></div></div><span class="cap">empty or failed build-time fetch</span></div>
+  </div></section>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+  const g = document.getElementById('demo-grid'); let s = 7, h = '';
+  for (let w = 0; w < 10; w++) for (let d = 0; d < 7; d++) { s = (s * 9301 + 49297) % 233280; const v = s / 233280; h += `<i class="g-cell" data-l="${v < .4 ? 0 : v < .62 ? 1 : v < .8 ? 2 : v < .93 ? 3 : 4}" style="grid-row:${d + 1};grid-column:${w + 2}"></i>`; }
+  g.innerHTML = h;
+</script>
+</body>
+</html>

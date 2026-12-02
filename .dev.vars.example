@@ -1,0 +1,4 @@
+# Copy to .dev.vars (gitignored) for local Pages Function runs. Never commit a real token.
+# Token: fine-grained or classic read-only token owned by the profile owner; no repo write access.
+GITHUB_TOKEN=replace-with-a-read-only-test-token
+GITHUB_LOGIN=cliffordvillanoy

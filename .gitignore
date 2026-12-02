@@ -1,0 +1,9 @@
+node_modules
+dist
+downloads/
+.wrangler
+.dev.vars
+.env*
+*.tsbuildinfo
+.npm-cache
+.claude/
