@@ -1,0 +1,77 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/mockups/index.html"
+        ],
+        "createdAt": "2026-12-02T03:16:12.813Z",
+        "reason": "UX-001 NFR-005 and UX-002 FR-007 define the counter dot pulse; it marks the live viewer count (D-12), real-time data. Decided by spec, not by user in chat."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/mockups/states.html"
+        ],
+        "createdAt": "2026-12-02T03:16:13.071Z",
+        "reason": "UX-001 NFR-005 and UX-002 FR-007 define the counter dot pulse; it marks the live viewer count (D-12), real-time data. Decided by spec, not by user in chat."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/prototype/index.html"
+        ],
+        "createdAt": "2026-12-02T03:16:13.317Z",
+        "reason": "UX-001 NFR-005 and UX-002 FR-007 define the counter dot pulse; it marks the live viewer count (D-12), real-time data. Decided by spec, not by user in chat."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/src/page.html"
+        ],
+        "createdAt": "2026-12-02T03:16:13.553Z",
+        "reason": "UX-001 NFR-005 and UX-002 FR-007 define the counter dot pulse; it marks the live viewer count (D-12), real-time data. Decided by spec, not by user in chat."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/src/states.html"
+        ],
+        "createdAt": "2026-12-02T03:16:13.786Z",
+        "reason": "UX-001 NFR-005 and UX-002 FR-007 define the counter dot pulse; it marks the live viewer count (D-12), real-time data. Decided by spec, not by user in chat."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/mockups/states.html"
+        ],
+        "createdAt": "2026-12-02T03:16:14.037Z",
+        "reason": "False positive: the tooltip sample sits inside the graph panel on the state sheet; a tooltip is a floating label, not a nested card. Judged by me, not user-confirmed."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-002/src/states.html"
+        ],
+        "createdAt": "2026-12-02T03:16:14.270Z",
+        "reason": "False positive: the tooltip sample sits inside the graph panel on the state sheet; a tooltip is a floating label, not a nested card. Judged by me, not user-confirmed."
+      },
+      {
+        "rule": "overused-font",
+        "value": "open sans",
+        "createdAt": "2026-12-02T03:17:29.910Z",
+        "reason": "D-18 in docs/brief/decisions.md fixes Open Sans as the site font (user decision in planning); UX-002 NFR-003 requires it."
+      }
+    ]
+  }
+}

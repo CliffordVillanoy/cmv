@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMV component states (UX-002)</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { padding-block: var(--space-5); }
+  .sheet { display: grid; gap: var(--space-6); }
+  .sheet h1 { font-size: var(--fs-xl); letter-spacing: var(--tracking-heading); }
+  .sheet h2 { font-size: var(--fs-md); font-weight: var(--fw-semibold); margin-bottom: var(--space-3); }
+  .row { display: flex; min-width: 0; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .cell { min-width: 0; max-width: 100%; display: grid; gap: var(--space-1); justify-items: start; }
+  .cap { font-size: var(--fs-xs); color: var(--color-muted); max-width: 26ch; }
+  .demo-cert { width: min(19rem, 100%); }
+  .demo-proj { width: min(34rem, 100%); }
+  .menu-demo .menu-panel { display: block; position: static; opacity: 1; transform: none; visibility: visible; width: 20rem; max-width: 100%; }
+  .graph-demo { width: min(36rem, 100%); margin: 0; }
+</style>
+</head>
+<body class="no-motion">
+<main class="wrap sheet">
+  <h1>Component states</h1>
+
+  <section><h2>Nav link</h2><div class="row">
+    <div class="cell"><a class="nav-link" href="#">Projects</a><span class="cap">default</span></div>
+    <div class="cell"><a class="nav-link is-hover" href="#">Projects</a><span class="cap">hover: text color shifts toward accent, nothing else</span></div>
+    <div class="cell"><a class="nav-link is-focus" href="#">Projects</a><span class="cap">focus-visible, 3px offset ring</span></div>
+    <div class="cell"><a class="nav-link is-active" href="#">Projects</a><span class="cap">active (pressed)</span></div>
+    <div class="cell"><a class="nav-link" href="#" aria-current="true">Role</a><span class="cap">current section</span></div>
+  </div></section>
+
+  <section><h2>Theme toggle and menu button</h2><div class="row">
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Switch to dark theme"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></button><span class="cap">light theme shows sun, label "Switch to dark theme"</span></div>
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Switch to light theme"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></button><span class="cap">dark theme shows moon, label "Switch to light theme"</span></div>
+    <div class="cell"><button class="icon-btn is-hover" type="button" aria-label="Switch theme"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></button><span class="cap">hover: no change</span></div>
+    <div class="cell"><button class="icon-btn is-focus" type="button" aria-label="Switch theme"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></button><span class="cap">focus-visible</span></div>
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Open menu"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></button><span class="cap">menu closed</span></div>
+    <div class="cell"><button class="icon-btn" type="button" aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button><span class="cap">menu open</span></div>
+  </div></section>
+
+  <section class="menu-demo"><h2>Mobile menu (open)</h2><div class="row">
+    <div class="cell"><div class="menu-panel open"><a href="#">Role</a><a href="#" aria-current="true">Projects</a><a href="#">About</a><a href="#">Contact</a></div><span class="cap">44px rows, current section in accent. Esc or link tap closes; focus returns to the menu button.</span></div>
+  </div></section>
+
+  <section><h2>Verify button</h2><div class="row">
+    <div class="cell"><a class="btn" href="#">Verify</a><span class="cap">default</span></div>
+    <div class="cell"><a class="btn is-hover" href="#">Verify</a><span class="cap">hover, accent fill</span></div>
+    <div class="cell"><a class="btn is-focus" href="#">Verify</a><span class="cap">focus-visible</span></div>
+    <div class="cell"><a class="btn is-active" href="#">Verify</a><span class="cap">active, scale 0.97</span></div>
+    <div class="cell"><a class="btn" aria-disabled="true" role="link" href="#">Verify</a><span class="cap">disabled: no verify URL yet; muted, not focusable by pointer</span></div>
+  </div></section>
+
+  <section><h2>Certification card</h2><div class="row">
+    <div class="cell"><div class="cert demo-cert"><span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="var(--color-accent)"/></svg></span><p class="cert-title">Test Automation Fundamentals</p><p class="cert-provider">Example Academy</p><a class="btn" href="#">Verify</a></div><span class="cap">default</span></div>
+    <div class="cell"><div class="cert demo-cert is-hover"><span class="cert-logo" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="var(--color-accent)"/></svg></span><p class="cert-title">Test Automation Fundamentals</p><p class="cert-provider">Example Academy</p><a class="btn" href="#">Verify</a></div><span class="cap">hover: lift 2px, deeper shadow</span></div>
+    <div class="cell"><div class="cert demo-cert"><span class="cert-logo initials" aria-hidden="true">SI</span><p class="cert-title">Foundations of Software Quality Assurance, Test Design and Exploratory Testing Techniques</p><p class="cert-provider">Sample Institute with a Very Long Provider Name</p><a class="btn" href="#">Verify</a></div><span class="cap">missing logo (initials fallback) and long title: wraps, no overflow</span></div>
+  </div></section>
+
+  <section><h2>Project item and status tags</h2><div class="row">
+    <div class="cell"><article class="proj demo-proj"><div class="proj-head"><h3 class="proj-name">Release Readiness Tracker</h3><span class="status">Ongoing</span></div><p class="muted">Turns test runs, open defects and coverage into one go or no-go view.</p><ul class="chips"><li class="chip">TypeScript</li><li class="chip">Playwright</li></ul><div class="proj-links"><a class="link-icon" href="#"><svg class="icon icon-fill " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Repo</a><a class="link-icon" href="#"><svg class="icon " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </svg>Demo</a></div></article><span class="cap">with repo and demo links</span></div>
+    <div class="cell"><article class="proj demo-proj"><div class="proj-head"><h3 class="proj-name">Regression Suite Starter Kit for Web and Mobile Teams With a Very Long Project Name</h3><span class="status soon">Coming soon</span></div><p class="muted">Template repository with page objects, fixtures and a CI workflow.</p><ul class="chips"><li class="chip">Playwright</li></ul></article><span class="cap">no links, long name wraps, status is plain text, no border or dot</span></div>
+  </div></section>
+
+  <section><h2>Contact links</h2><div class="row">
+    <div class="cell"><a class="contact-link" href="#"><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>LinkedIn</a><span class="cap">default</span></div>
+    <div class="cell"><a class="contact-link is-hover" href="#"><svg class="icon icon-fill " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Gmail</a><span class="cap">hover</span></div>
+    <div class="cell"><a class="contact-link is-focus" href="#"><svg class="icon icon-fill " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Gmail</a><span class="cap">focus-visible</span></div>
+  </div></section>
+
+  <section><h2>Contribution graph</h2><div class="row">
+    <div class="cell"><div class="graph graph-demo" style="padding:var(--space-3)"><div class="graph-grid" style="grid-template-columns:auto repeat(10,minmax(0,1fr));width:100%" id="demo-grid"></div><div class="graph-foot"><span class="legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div><div class="tip show" style="left:7rem;top:5.4rem">4 contributions on Dec 2</div></div><span class="cap">5 levels, legend, tooltip with exact count</span></div>
+    <div class="cell"><div class="graph graph-demo"><div class="graph-empty"><p>Contribution data is unavailable right now.</p><a class="link-icon" href="#"><svg class="icon icon-fill " viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>See activity on GitHub</a></div></div><span class="cap">empty or failed build-time fetch</span></div>
+  </div></section>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+  const g = document.getElementById('demo-grid'); let s = 7, h = '';
+  for (let w = 0; w < 10; w++) for (let d = 0; d < 7; d++) { s = (s * 9301 + 49297) % 233280; const v = s / 233280; h += `<i class="g-cell" data-l="${v < .4 ? 0 : v < .62 ? 1 : v < .8 ? 2 : v < .93 ? 3 : 4}" style="grid-row:${d + 1};grid-column:${w + 2}"></i>`; }
+  g.innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+dist
+docs
+downloads
+assets
+src/assets
+public
+package-lock.json
+.impeccable
+.claude
+src/styles/tokens.css

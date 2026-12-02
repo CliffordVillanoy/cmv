@@ -1,0 +1,92 @@
+/* CMV Portfolio design tokens. UX-001. Copy into DEV-001 as-is. */
+:root {
+  color-scheme: light dark;
+
+  /* color: light (default) */
+  --color-bg: #FDFBD4;
+  --color-surface: #F6F3C4;
+  --color-text: #1B2A41;
+  --color-muted: #4A5B72;
+  --color-accent: #2B5A8C;
+  --color-accent-contrast: #FDFBD4; /* text on accent fill */
+  --color-border: #D9D5A6;
+  --color-ok: #2B5A8C;
+
+  /* contribution graph levels, derived from palette */
+  --graph-0: color-mix(in srgb, var(--color-text) 8%, var(--color-surface));
+  --graph-1: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface));
+  --graph-2: color-mix(in srgb, var(--color-accent) 55%, var(--color-surface));
+  --graph-3: color-mix(in srgb, var(--color-accent) 78%, var(--color-surface));
+  --graph-4: var(--color-accent);
+
+  /* type */
+  --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 1rem;        /* 16 base */
+  --fs-md: 1.25rem;     /* 20 */
+  --fs-lg: 1.5625rem;   /* 25 */
+  --fs-xl: 1.9375rem;   /* 31 */
+  --fs-2xl: 2.4375rem;  /* 39 */
+  --fs-3xl: 3.0625rem;  /* 49 */
+  --lh-body: 1.5;
+  --lh-heading: 1.2;
+  --measure: 70ch;
+
+  /* space, 8px grid */
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 1rem;     /* 16 */
+  --space-3: 1.5rem;   /* 24 */
+  --space-4: 2rem;     /* 32 */
+  --space-5: 3rem;     /* 48 */
+  --space-6: 4rem;     /* 64 */
+  --space-7: 6rem;     /* 96 */
+  --space-8: 8rem;     /* 128 */
+
+  /* shape and layout */
+  --radius: 12px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --content-max: 1120px;
+  --gutter: var(--space-3);
+  --target-min: 44px;
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+
+  /* motion */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out */
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #111A24;
+  --color-surface: #18232F;
+  --color-text: #F2EFD6;
+  --color-muted: #A3AFBE;
+  --color-accent: #7DB2E6;
+  --color-accent-contrast: #111A24;
+  --color-border: #2A3746;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #111A24;
+    --color-surface: #18232F;
+    --color-text: #F2EFD6;
+    --color-muted: #A3AFBE;
+    --color-accent: #7DB2E6;
+    --color-accent-contrast: #111A24;
+    --color-border: #2A3746;
+  }
+}
+
+@media (min-width: 768px) { :root { --gutter: var(--space-4); } }
+@media (min-width: 1200px) { :root { --gutter: var(--space-5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+  html { scroll-behavior: auto; }
+}

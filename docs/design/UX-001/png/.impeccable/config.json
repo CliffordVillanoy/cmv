@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "D:/Project Agent/Portfolio/docs/design/UX-001/wireframe.html"
+        ],
+        "createdAt": "2026-12-01T19:19:50.559Z",
+        "reason": "UX-001 NFR-005 explicitly allows the counter dot pulse; dot marks the live viewer count (D-12), real-time data. Decided by spec, not by user in chat."
+      }
+    ]
+  }
+}
