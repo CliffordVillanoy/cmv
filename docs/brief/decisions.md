@@ -33,3 +33,4 @@ Settled decisions from planning. Specs must follow these.
 | D-27 | GitHub repo creation is on hold until the user says go. Dev Ops drafts CI, headers and runbook locally only. Local `git init` in DEV-001 is fine. | 2026-12-03 |
 | D-28 | Storage only inside `D:\Project Agent\Portfolio`; nothing on C: or elsewhere. No global or system installs (apps, tools, SDKs, browsers). Project-local npm packages allowed, with npm cache inside the folder (`.npmrc` `cache=D:\Project Agent\Portfolio\.npm-cache`). Downloads go to `downloads/`. Anything else needs user approval. | 2026-12-03 |
 | D-29 | No wrangler anywhere (writes outside the project, conflicts with D-28). Pages Function tested with mocks only; live path verified on a Cloudflare preview deploy once the repo is a go. Decided by user in the Senior Dev chat. | 2026-12-03 |
+| D-30 | D-27 lifted: user gave the GitHub repo to the Dev Ops chat directly; DEV-006 repo work is in progress there. | 2026-12-03 |
