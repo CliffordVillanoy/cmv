@@ -8,7 +8,7 @@ Cloudflare's dashboard sends every new Git project to Workers Builds (`npx wrang
 
 What changes:
 - Hosting: `.github/workflows/pages.yml` deploys `dist` to GitHub Pages. Vite `base` is `./` so the site works under `/cmv/`.
-- Graph: no server, so `scripts/fetch-contributions.mjs` writes `dist/contributions.json` at build time from secret `CONTRIB_TOKEN` and variable `CONTRIB_LOGIN`; the page fetches that file. A schedule rebuilds every 6 hours. It reuses `fetchContributions` from `functions/api/contributions.ts`, which stays in the repo for a return to Cloudflare.
+- Graph: no server, so `scripts/fetch-contributions.mjs` writes `dist/contributions.json` at build time from secret `CONTRIB_TOKEN` and variable `CONTRIB_LOGIN`; the page fetches that file. A schedule rebuilds twice a week (Mon and Thu). It reuses `fetchContributions` from `functions/api/contributions.ts`, which stays in the repo for a return to Cloudflare.
 - Headers: GitHub Pages sends none. CSP moves into a `<meta>` tag in `index.html` (same policy, no `frame-ancestors`); `check-csp.mjs` checks both. Lost until Cloudflare: clickjacking protection, nosniff, referrer and permissions policy, cache headers, PR preview URLs, dashboard rollback.
 - `.gitattributes` forces LF: the CSP hash is of the inline script text, and CRLF on Windows changed it.
 
