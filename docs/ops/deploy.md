@@ -10,7 +10,7 @@ No global installs and no `wrangler`. npm cache lives in `.npm-cache` via the pr
 
 - Open a PR into `main`. `CI` runs (lint, typecheck, test, build, CSP check, audit). `main` only accepts the PR when `ci` is green.
 - On merge, `.github/workflows/pages.yml` builds, writes `dist/contributions.json` from the GitHub API, and deploys `dist` to GitHub Pages.
-- The same workflow also runs every 6 hours (`schedule`) to refresh the contribution graph, and on demand (Actions, Run workflow).
+- The same workflow also runs twice a week, Monday and Thursday (`schedule`) to refresh the contribution graph, and on demand (Actions, Run workflow).
 - There are no PR preview URLs on GitHub Pages. Check a change locally (`npm run build`, then serve `dist/`) or after merge.
 
 ## One-time setup
@@ -48,7 +48,7 @@ GitHub Pages has no one-click rollback. Use either:
 ## Known gaps on GitHub Pages
 
 - No custom response headers: the CSP is a `<meta>` tag. `frame-ancestors` (clickjacking), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and cache headers are not sent. `public/_headers` is ignored here and kept for Cloudflare.
-- The graph is a snapshot, up to 6 hours old. Contribution totals include private contributions only if the token allows it.
+- The graph is a snapshot, up to 3 to 4 days old (use Run workflow for an earlier refresh). Contribution totals include private contributions only if the token allows it.
 - Repo and site are public. No secrets live in the repo.
 
 ## Checks after a production deploy
