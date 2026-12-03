@@ -1,49 +1,60 @@
 # Deploy runbook
 
-Draft (DEV-006). Fill in real names and URLs after the repo and Pages project exist. See `DEV-006-plan.md` for the reasons behind each choice.
+Interim hosting: **GitHub Pages** (Cloudflare Pages cannot be created on this account, see `DEV-006-plan.md`). Site URL: `https://cliffordvillanoy.github.io/cmv/`.
 
 ## Tooling rule (D-28, D-29)
 
-No global installs and no `wrangler` anywhere. Deploys and secrets go through Cloudflare Pages Git integration and the Cloudflare dashboard. npm cache lives in `.npm-cache` via the project `.npmrc`. Downloads go to `downloads/`.
+No global installs and no `wrangler`. npm cache lives in `.npm-cache` via the project `.npmrc`. Downloads go to `downloads/`.
 
 ## How deploys happen
 
-- Open a PR into `main`. GitHub Actions runs `ci` (lint, typecheck, test, build, CSP check, audit). Cloudflare builds a preview at a unique `*.pages.dev` URL.
-- Merge to `main` (only possible when `ci` is green). Cloudflare builds and publishes production.
-- Build settings: `npm run build`, output `dist`, Node from `.node-version`.
+- Open a PR into `main`. `CI` runs (lint, typecheck, test, build, CSP check, audit). `main` only accepts the PR when `ci` is green.
+- On merge, `.github/workflows/pages.yml` builds, writes `dist/contributions.json` from the GitHub API, and deploys `dist` to GitHub Pages.
+- The same workflow also runs every 6 hours (`schedule`) to refresh the contribution graph, and on demand (Actions, Run workflow).
+- There are no PR preview URLs on GitHub Pages. Check a change locally (`npm run build`, then serve `dist/`) or after merge.
+
+## One-time setup
+
+1. Repo Settings, Pages, Source: **GitHub Actions** (done through the API by Dev Ops).
+2. Repo Settings, Secrets and variables, Actions:
+   - Variable `CONTRIB_LOGIN` = `cliffordvillanoy`.
+   - Secret `CONTRIB_TOKEN` = the fine-grained token (`cmv-contributions`, public repositories, no permissions; expires 2027-03-03). The `GITHUB_` prefix is reserved by GitHub, so these names differ from the Cloudflare ones.
 
 ## Rotate the GitHub token
 
 Do this before the token expires, or at once if it may have leaked.
 
-1. GitHub, Settings, Developer settings, fine-grained tokens: create a new token (same name, no repository permissions, new expiry). Revoke the old one after step 4.
-2. In the Cloudflare dashboard: Workers & Pages, project, Settings, Variables and Secrets. Edit `GITHUB_TOKEN` (encrypted) and paste the new value, for both Production and Preview.
-3. Redeploy so the Function sees it (secrets apply to the next deployment): retry the latest deployment or push a commit.
-4. Check `https://<project>.pages.dev/api/contributions` returns JSON with a `total`, then revoke the old token.
-5. Put the new expiry date in your calendar.
+1. GitHub, Settings, Developer settings, fine-grained tokens: create a new token (same settings, new expiry).
+2. Repo Settings, Secrets and variables, Actions, edit `CONTRIB_TOKEN`, paste the new value.
+3. Actions, Deploy to GitHub Pages, Run workflow. Check the log line `contributions: wrote <n> contributions.` and the graph on the site.
+4. Revoke the old token. Put the new expiry date in your calendar.
 
-Never paste the token into chat, an issue, a commit, or CI config.
+Never paste the token into chat, an issue, a commit, or a workflow file. The token is only readable by workflow runs on `main` (secrets are not given to PRs from forks).
 
 ## Roll back
 
-Fast path (dashboard): Workers & Pages, project, Deployments, three-dot menu on the last good production deployment, Rollback to this deployment, confirm.
+GitHub Pages has no one-click rollback. Use either:
 
-- Only successful production deployments still kept can be targets (kept 30 days, newest 100). Preview deployments cannot.
-- Rollback changes the served build, not Git. After rolling back, fix forward on a branch (or `git revert` the bad merge) so the next merge does not redeploy the bug.
-- Secrets are not rolled back; they stay as set.
+- Revert the bad merge (a revert PR into `main`), which redeploys the previous code; or
+- Actions, open the last good "Deploy to GitHub Pages" run, Re-run all jobs. This rebuilds that commit with a fresh snapshot.
 
 ## When a deploy fails
 
 - CI red: the PR cannot merge. Open the Actions log, fix, push.
-- Cloudflare build red on `main`: production keeps serving the previous deploy. Read the build log in the dashboard, fix forward or revert the merge.
-- `/api/contributions` returns 503: token missing, expired or revoked. The page shows its empty graph state; the site is otherwise fine. Rotate the token (above).
-- CSP error in the browser console after a change to `index.html`: run `node scripts/check-csp.mjs` on `dist/` and update the hash in `public/_headers`.
+- Pages deploy red on `main`: the previous site keeps serving. Read the run log, fix forward or revert.
+- Graph shows "Contribution data is unavailable": the snapshot was skipped (secret missing, expired or revoked, or GitHub failed). Check the `contributions:` line in the last deploy log, then rotate the token. The site is otherwise fine.
+- CSP error in the browser console after a change to the inline script in `index.html`: run `node scripts/check-csp.mjs` after `npm run build` and update the hash in the meta tag in `index.html` (and in `public/_headers`).
+
+## Known gaps on GitHub Pages
+
+- No custom response headers: the CSP is a `<meta>` tag. `frame-ancestors` (clickjacking), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and cache headers are not sent. `public/_headers` is ignored here and kept for Cloudflare.
+- The graph is a snapshot, up to 6 hours old. Contribution totals include private contributions only if the token allows it.
+- Repo and site are public. No secrets live in the repo.
 
 ## Checks after a production deploy
 
 ```powershell
-curl.exe -sI https://<project>.pages.dev/
-curl.exe -s https://<project>.pages.dev/api/contributions
+curl.exe -s https://cliffordvillanoy.github.io/cmv/contributions.json
 ```
 
-Expect: CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` on the page; `Cache-Control: no-cache` on `/`; `immutable` on `/assets/*`; JSON with `total`, `weeks`, `fetchedAt` from the API.
+Expect JSON with `total`, `weeks`, `fetchedAt`. Then open the site and check the graph and a theme toggle.

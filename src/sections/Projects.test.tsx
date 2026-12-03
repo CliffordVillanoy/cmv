@@ -53,11 +53,11 @@ describe("project cards", () => {
 });
 
 describe("graph data", () => {
-  it("shows the API total when /api/contributions succeeds", async () => {
+  it("shows the snapshot total when contributions.json loads", async () => {
     mockFetch(async () => new Response(JSON.stringify(body)));
     render(<Projects />);
     expect(await screen.findByText("826")).toBeTruthy();
-    expect(fetch).toHaveBeenCalledWith("/api/contributions", expect.anything());
+    expect(fetch).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}contributions.json`, expect.anything());
   });
 
   it.each([

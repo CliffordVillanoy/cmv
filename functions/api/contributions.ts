@@ -38,7 +38,7 @@ function json(body: unknown, status: number, headers: Record<string, string> = {
 const unavailable = () =>
   json({ error: "Contribution data is unavailable" }, 503, { "Cache-Control": "no-store" });
 
-async function fetchContributions(token: string, login: string): Promise<Contributions> {
+export async function fetchContributions(token: string, login: string): Promise<Contributions> {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: {
