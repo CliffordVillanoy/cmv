@@ -2,7 +2,23 @@
 
 Status: draft for user review (2026-12-03). Nothing below has been created on GitHub or Cloudflare yet.
 
-**HOLD (user, 2026-12-03, relayed by PM): "for the repo wait for it not now".** No GitHub repo, branch protection, Cloudflare Git link, repo-tied secrets or push until Planning gives the go. Local drafts only. Repo visibility question is not to be asked until then.
+## Change of plan (2026-12-04): GitHub Pages, interim
+
+Cloudflare's dashboard sends every new Git project to Workers Builds (`npx wrangler deploy`, no Pages Functions); the Pages setup URL redirects there. Pages cannot be created on this account. The user chose to go live on GitHub Pages for now. Needs Planning to amend D-01 (host), D-21 (Pages), D-22 (token in a Function) and DEV-004/DEV-006.
+
+What changes:
+- Hosting: `.github/workflows/pages.yml` deploys `dist` to GitHub Pages. Vite `base` is `./` so the site works under `/cmv/`.
+- Graph: no server, so `scripts/fetch-contributions.mjs` writes `dist/contributions.json` at build time from secret `CONTRIB_TOKEN` and variable `CONTRIB_LOGIN`; the page fetches that file. A schedule rebuilds every 6 hours. It reuses `fetchContributions` from `functions/api/contributions.ts`, which stays in the repo for a return to Cloudflare.
+- Headers: GitHub Pages sends none. CSP moves into a `<meta>` tag in `index.html` (same policy, no `frame-ancestors`); `check-csp.mjs` checks both. Lost until Cloudflare: clickjacking protection, nosniff, referrer and permissions policy, cache headers, PR preview URLs, dashboard rollback.
+- `.gitattributes` forces LF: the CSP hash is of the inline script text, and CRLF on Windows changed it.
+
+## Progress (end of 2026-12-03)
+
+Done: repo `CliffordVillanoy/cmv` created by the user, made public, history rewritten to the noreply email, `main` pushed, CI green, branch protection on (PR required, `ci` required and up to date, no force-push or deletion, admins included, 0 approvals). CSP verified in a browser against the built page; hash filled.
+
+Next (needs user input): Cloudflare Pages project name, token expiry, then create the project (Git integration, `npm run build`, `dist`), add `GITHUB_LOGIN` and `GITHUB_TOKEN` in the dashboard, verify headers and `/api/contributions` live, run a preview deploy and rollback drill. `main` is protected, so this file goes in through a PR.
+
+**(Superseded, lifted by the user) HOLD (user, 2026-12-03, relayed by PM): "for the repo wait for it not now".** No GitHub repo, branch protection, Cloudflare Git link, repo-tied secrets or push until Planning gives the go. Local drafts only. Repo visibility question is not to be asked until then.
 
 ## Decision: deploy method
 

@@ -33,6 +33,10 @@ Dark mode keys on `[data-theme="dark"]` on `<html>`. First visit follows the sys
 
 `npx shadcn@latest add <component>`. Config is in `components.json`.
 
+## Hosting (interim: GitHub Pages)
+
+Cloudflare no longer lets this account create Pages projects, so the site is on GitHub Pages for now (`.github/workflows/pages.yml`). There is no server, so the graph reads a build-time snapshot, `contributions.json`, written by `scripts/fetch-contributions.mjs` from the repo secret `CONTRIB_TOKEN` and repo variable `CONTRIB_LOGIN`, refreshed every 6 hours. The Function below is kept for a return to Cloudflare. See `docs/ops/deploy.md`.
+
 ## Contribution graph and the Pages Function
 
 The graph reads `GET /api/contributions`, served by `functions/api/contributions.ts` (Cloudflare Pages Function). It calls the GitHub GraphQL API with a token held in the Function's environment, caches the result for 1 hour, and returns `{ total, weeks: [{ days: [{ date, count }] }], fetchedAt }`. The token never reaches the browser. If the token is missing or GitHub fails, the Function returns `503` and the page shows "Contribution data is unavailable right now."
