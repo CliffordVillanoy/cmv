@@ -6,7 +6,7 @@
 - **Ticket Name:** Cloudflare Pages deploy, GitHub repo, CI and secrets
 - **Type:** Feature
 - **Priority:** High
-- **Status:** Ready (approved by user 2026-12-03)
+- **Status:** In Review. Amended 2026-12-03: deployed to GitHub Pages as an interim host (D-31 to D-33) because Cloudflare Pages cannot be created on this account. Live: https://cliffordvillanoy.github.io/cmv/. Cloudflare-specific scope (Pages project, Pages Function secret, `_headers`, previews) is deferred to a later ticket. Details: `docs/ops/deploy.md`, `docs/ops/DEV-006-plan.md`.
 - **Dependencies:** DEV-001 (buildable app). DEV-004 needs the `GITHUB_TOKEN` secret from this ticket. Decisions D-01, D-21, D-22. Owner: Project Dev Ops chat.
 
 ## 2. Purpose

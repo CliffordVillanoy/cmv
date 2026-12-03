@@ -6,7 +6,7 @@
 - **Ticket Name:** Projects list and GitHub contribution graph with a Pages Function
 - **Type:** Feature
 - **Priority:** High
-- **Status:** Done (approved by user in the Senior Dev chat 2026-12-03; not committed)
+- **Status:** Done (approved by user in the Senior Dev chat 2026-12-03). Amended 2026-12-03: on GitHub Pages the graph reads a build-time snapshot `./contributions.json` (D-31, D-32); FR-002 and FR-004 apply only after a return to Cloudflare.
 - **Dependencies:** DEV-001, DEV-002. DEV-006 for the production secret. UX-002 `handoff.md` Projects. Decisions D-08, D-09, D-22, D-25.
 
 ## 2. Purpose
@@ -44,13 +44,13 @@ The Projects section shows the 4 approved project cards and a contribution graph
 ### Functional Requirements
 
 - FR-001: Four project cards render from `src/content/site.ts` in the approved order.
-- FR-002: `GET /api/contributions` returns the JSON shape in Scope with daily counts for the last year.
-- FR-003: The browser never receives the token; the token appears only in the Function's environment.
-- FR-004: Repeat requests within the cache window do not call GitHub again.
+- FR-002 (Cloudflare only, see D-32): `GET /api/contributions` returns the JSON shape in Scope with daily counts for the last year.
+- FR-003: The browser never receives the token; the token appears only in the Function's environment. (On GitHub Pages, per D-32: only in the Actions secret `CONTRIB_TOKEN` at build time, never in `dist/`.)
+- FR-004 (Cloudflare only, see D-32): Repeat requests within the cache window do not call GitHub again.
 - FR-005: The graph renders the weeks that fit, newest on the right, and recomputes on resize.
 - FR-006: Tooltip and `aria-label` read "4 contributions on Dec 2", "1 contribution on ...", "0 contributions on ...".
 - FR-007: Keyboard: one tab stop (latest day), Left/Right move a week, Up/Down a day, Home/End first and last day.
-- FR-008: Total line shows the `total` from the API with `tabular-nums`. Which total (private 826 or public 632) depends on the open question below.
+- FR-008: Total line shows the `total` from the API with `tabular-nums`. Shows whatever the API returns (D-34).
 - FR-009: Loading never shifts layout; failure shows the empty state with the GitHub link to `https://github.com/cliffordvillanoy`.
 
 ### Non-Functional Requirements
