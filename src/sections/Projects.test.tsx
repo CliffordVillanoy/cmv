@@ -111,7 +111,7 @@ describe("graph data", () => {
   it("shows the snapshot total when contributions.json loads", async () => {
     mockFetch(async () => new Response(JSON.stringify(body)));
     render(<Projects />);
-    expect(await screen.findByText("826")).toBeTruthy();
+    expect(await screen.findByText(site.profileTotal!.toLocaleString("en-US"))).toBeTruthy();
     expect(fetch).toHaveBeenCalledWith(
       `${import.meta.env.BASE_URL}contributions.json`,
       expect.anything(),
