@@ -13,7 +13,7 @@ export default function Role() {
       <Reveal as="h3" className={subTitle}>
         Experience
       </Reveal>
-      <ul className="mb-(--space-7)">
+      <ul className="relative mb-(--space-7) pl-(--space-5) before:absolute before:top-4 before:bottom-4 before:left-[7px] before:w-0.5 before:bg-border">
         {site.experience.map((item, i) => (
           <ExperienceRow key={item.organization + item.role} item={item} index={i} />
         ))}
