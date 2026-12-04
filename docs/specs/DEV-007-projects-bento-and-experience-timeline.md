@@ -6,7 +6,7 @@
 - **Ticket Name:** Rebuild Projects as a bento grid and Experience as a timeline rail
 - **Type:** Enhancement
 - **Priority:** Medium
-- **Status:** Ready (approved by user 2026-12-04)
+- **Status:** Done (merged in PR 5, commit 3732d54, 2026-12-04; live visual check by Dev Ops in light and dark at 375, 768 and 1440: no overflow, no console errors; Lighthouse and screen-reader pass not done)
 - **Dependencies:** DEV-003 and DEV-004 (Done; this changes their output). UX-002 `changes-from-ux-001.md` rows 58, 60, 61 and updated `handoff.md`. Decisions D-35, D-36. Deploy through the normal PR flow (D-31).
 
 ## 2. Purpose

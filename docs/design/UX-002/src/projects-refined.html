@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CMV Projects refinements</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  body { padding-block: var(--space-6); }
+  .sheet { max-width: var(--content-max); margin-inline: auto; padding-inline: var(--gutter); display: grid; gap: var(--space-6); }
+  .tag { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .intro-line { position: relative; color: var(--color-muted); font-size: var(--fs-md); max-width: var(--measure); margin-top: calc(var(--space-3) * -1); margin-bottom: var(--space-3); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--space-5); align-items: start; }
+  .mock { position: relative; min-width: 0; }
+  .mock .proj-list { margin-inline: 0; max-width: 52rem; }
+  /* wireframe-only markers */
+  .n { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-contrast); font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+  .notes { display: grid; gap: var(--space-3); font-size: var(--fs-xs); color: var(--color-muted); line-height: 1.5; position: sticky; top: var(--space-4); }
+  .notes b { color: var(--color-text); }
+  .notes li { list-style: none; display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  .notes .n { position: static; }
+  /* refinement 1: visible link cue */
+  .proj-name .arrow { display: inline-grid; vertical-align: -2px; margin-left: 6px; color: var(--color-muted); transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+  .proj-name .arrow .icon { width: 1rem; height: 1rem; }
+  .proj-link:hover .arrow, .proj-link:focus-visible .arrow { color: var(--color-accent); transform: translate(1px, -1px); }
+  /* refinement 2: stack tiles, smaller than Experience */
+  .proj .stack { gap: 6px; }
+  .proj .tile { width: 32px; height: 32px; }
+  .proj .tile .tech-icon { width: 18px; height: 18px; }
+  .proj .why { color: var(--color-text); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+  .proj .why .hint { color: var(--color-muted); font-weight: var(--fw-regular); }
+  .proj { position: relative; }
+  .proj-link::after { content: ""; position: absolute; inset: 0; }
+  .proj:has(.proj-link) .proj-head { align-items: baseline; }
+  .proj-head { flex-direction: row !important; justify-content: space-between; }
+  .proj-head .status { white-space: nowrap; }
+  /* refinement 4: coming soon in one compact card */
+  .soon-card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius); padding: var(--space-2) var(--space-3); box-shadow: var(--shadow-sm); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .soon-item { display: grid; gap: 2px; }
+  .soon-item .proj-name { font-size: var(--fs-sm); }
+  .soon-item p { color: var(--color-muted); font-size: var(--fs-xs); }
+  .soon-item + .soon-item { border-left: var(--border-width) solid var(--color-border); padding-left: var(--space-3); }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } .notes { position: static; } }
+  @media (max-width: 560px) { .soon-card { grid-template-columns: 1fr; } .soon-item + .soon-item { border-left: 0; padding-left: 0; border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-2); } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1 style="font-size: var(--fs-xl); letter-spacing: var(--tracking-heading);">Projects: refinements (wireframe)</h1>
+    <p class="muted">Numbers match the suggestions. Add <code>?theme=dark</code> to the address for dark mode. Markers (blue circles) are for review only.</p>
+  </header>
+
+  <section class="stage" aria-label="Refined Projects section">
+    <div class="mock">
+      <h2 class="section-title">Projects</h2>
+      <div class="proj-list">
+        <article class="proj">
+          <span class="n" style="left: -11px; top: 14px" aria-hidden="true">1</span>
+          <div class="proj-head">
+            <h3 class="proj-name"><a class="proj-link" href="#">FlakeLens<span class="arrow">{{icon:external-link}}</span><span class="sr-only"> (opens in a new tab)</span></a></h3>
+            <span class="status">Ongoing</span>
+          </div>
+          <p class="muted">A browser-based tool that helps Test Engineers identify, investigate, and prioritize flaky tests using historical Playwright CI execution reports.</p>
+          <ul class="stack" aria-label="Tech stack"><li class="tile" title="Playwright">{{tech:playwright}}<span class="sr-only">Playwright</span></li></ul>
+          <span class="n" style="left: -11px; bottom: 14px" aria-hidden="true">2</span>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">Cura Playwright Automation Framework</h3><span class="status">Ongoing</span></div>
+          <p class="muted">A scalable end-to-end automation framework built with Playwright and TypeScript, focused on clean architecture, maintainability, and test scalability.</p>
+          <ul class="stack" aria-label="Tech stack"><li class="tile" title="Playwright">{{tech:playwright}}<span class="sr-only">Playwright</span></li><li class="tile" title="TypeScript">{{tech:typescript}}<span class="sr-only">TypeScript</span></li></ul>
+        </article>
+
+        <div class="soon-card" style="position: relative">
+          <span class="n" style="left: -11px; top: 14px" aria-hidden="true">4</span>
+          <div class="soon-item"><div class="proj-head"><h3 class="proj-name">QAEOps</h3><span class="status soon">Coming soon</span></div><p>More details coming soon.</p></div>
+          <div class="soon-item"><div class="proj-head"><h3 class="proj-name">Prodctv</h3><span class="status soon">Coming soon</span></div><p>More details coming soon.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="notes" aria-label="Refinement notes" style="padding: 0; margin: 0">
+      <li><span class="n">1</span><span><b>Link cue.</b> A small arrow after FlakeLens. It turns accent and nudges up-right on hover. No underline.</span></li>
+      <li><span class="n">2</span><span><b>Stack tiles.</b> Same squircle tiles as Experience, smaller (32px). FlakeLens shows Playwright only: confirm its stack.</span></li>
+      <li><span class="n">4</span><span><b>Compact Coming soon.</b> QAEOps and Prodctv share one half-height card, so finished work leads.</span></li>
+      <li style="grid-template-columns: 1fr"><span><b>Copy not touched.</b> Outcome line and intro line are dropped from this wireframe: this pass is card UI only.</span></li>
+    </ol>
+  </section>
+</div>
+<script>
+  const t = new URLSearchParams(location.search).get('theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+</script>
+</body>
+</html>
