@@ -40,8 +40,8 @@ Sizes in px at 16px root. All colors and durations are tokens.
 - Copy: "Beyond the Build." / "Building software. Automating quality." / intro paragraph (justified, hyphenated) / "Feel free to explore my portfolio or reach out." No name, no job title, no eyebrow, no buttons.
 
 ### Role: Experience
-- Row: grid `11rem 1fr`, gap 32, padding-block 32, top border 1px `border` (last row also bottom). Below 641px: one column, gap 4.
-- Year: 16 / 600 muted, tabular numbers. All years use the same muted style; the current job reads "2024 to present" with no dot or accent color.
+- Timeline rail (row 60): list padded left 32px with a 2px `border` line at x=7. Row: grid `11rem 1fr`, gap 32, padding-block 24, no row borders. Node: 12px circle at the row's first line, 4px `bg` ring. Current role (`.current`): filled `accent`. Past roles: hollow, 2px inset `muted` ring. Below 641px: one column, gap 4.
+- Year: 16 / 600 muted, tabular numbers. All years use the same muted style; the current job reads "2024 to present" and is marked only by its filled node.
 - Role: 20 / 600. Organization line: muted, 4px above, 16px below. Tech stack below as logo-only squircle tiles: 44px square, `surface` fill, 1px `border`, `--shadow-sm`, 24px colored logo, 12px gap, wrap. Corner: `corner-shape: squircle` with 14px radius where supported (Chrome 139+), else 30% rounded corners. No visible names; each tile has `title="<tool>"` and screen-reader text. Not interactive, no hover.
 - Tech stack tiles gap: 6px.
 
@@ -64,8 +64,8 @@ Sizes in px at 16px root. All colors and durations are tokens.
 - Data is drawn as SVG or elements at build time (D-09); the mockup uses the public daily counts from the owner's GitHub profile plus a private top-up so the year totals 826. The real feed must include private contributions (token, see `pm-note.md`).
 
 ### Projects: item (D-08)
-- List max width 52rem, centered, gap 16. Card: `surface`, border, radius 12, padding 16 x 24, gap 8, `--shadow-sm`. No hover effect.
-- Head: name 20 / 600 left, status right (stacks below 641px with status first). Description muted. No tech chips, no repo or demo links. FlakeLens: the name is a link (new tab, hidden text), inherits text color, hover shifts to accent, no underline. Entries: FlakeLens (Ongoing), Cura Playwright Automation Framework (Ongoing), QAEOps and Prodctv (Coming soon, text "More details coming soon.").
+- Bento grid (row 61): max width 56rem, centered, two equal columns, gap 16. Cell: `surface`, 1px border, radius 12, padding 24, gap 8, `--shadow-sm`, no hover effect. Row 1: FlakeLens spans both columns as a grid `5fr 7fr`, text left (name 25 / 600), screenshot right (`assets/images/flakelens.webp`, 1400 wide, 1px border, radius 8, user-supplied, `alt` describes the home screen). Row 2: two equal cells, Cura, and one Coming soon cell holding QAEOps and Prodctv split by a 1px divider, rows evenly sized. Below 721px: one column, screenshot first. Tech stack: 32px tiles (18px logo), gap 6; FlakeLens shows Playwright (to confirm), Cura shows Playwright and TypeScript.
+- Head: name 20 / 600 left, status right (stays on one row at every width). Description muted. No repo or demo links. FlakeLens: the name is a link (new tab, hidden text) and the whole title row is the click target (`::after` fill), inherits text color, hover shifts to accent, no underline, no arrow icon. Entries: FlakeLens (Ongoing), Cura Playwright Automation Framework (Ongoing), QAEOps and Prodctv (Coming soon, text "More details coming soon.").
 - Status: plain text, 13 / 600, no border, no dot. "Ongoing": accent. "Coming soon": muted. The words carry the meaning, not the color.
 - Long names wrap.
 

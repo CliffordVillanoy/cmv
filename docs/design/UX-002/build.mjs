@@ -62,6 +62,8 @@ fs.mkdirSync(path.join(here, 'prototype'), { recursive: true });
 fs.writeFileSync(path.join(here, 'mockups/index.html'), render(read('src/page.html'), false));
 fs.writeFileSync(path.join(here, 'prototype/index.html'), render(read('src/page.html'), false));
 fs.writeFileSync(path.join(here, 'mockups/states.html'), render(read('src/states.html'), false));
+fs.writeFileSync(path.join(here, 'mockups/projects-refined.html'), render(read('src/projects-refined.html'), false));
+fs.writeFileSync(path.join(here, 'mockups/projects-ideas.html'), render(read('src/projects-ideas.html'), false));
 console.log('built mockups/index.html, mockups/states.html, prototype/index.html');
 
 // Self-contained single file (CSS, fonts as data URIs, JS inlined) for viewers that block linked files.
@@ -77,4 +79,6 @@ function inlineAll(html) {
 }
 fs.mkdirSync(path.join(here, 'preview'), { recursive: true });
 fs.writeFileSync(path.join(here, 'preview/UX-002-high-fidelity.html'), inlineAll(render(read('src/page.html'), false)));
+fs.writeFileSync(path.join(here, 'preview/UX-002-projects-refined.html'), inlineAll(render(read('src/projects-refined.html'), false)));
+fs.writeFileSync(path.join(here, 'preview/UX-002-projects-ideas.html'), inlineAll(render(read('src/projects-ideas.html'), false)));
 console.log('built preview/UX-002-high-fidelity.html (single file)');

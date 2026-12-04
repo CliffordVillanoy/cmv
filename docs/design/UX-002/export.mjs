@@ -63,6 +63,16 @@ for (const theme of ['light', 'dark']) {
   const sm = await open(`${page('states.html')}?theme=${theme}`, 375);
   log.push(`states-375 ${theme} overflow ${sm.overflow}`);
   await save(`states-375-${theme}`);
+  for (const width of [1440, 375]) {
+    const r = await open(`${page('projects-ideas.html')}?theme=${theme}`, width);
+    log.push(`projects-ideas ${width} ${theme} overflow ${r.overflow}`);
+    await save(`projects-ideas-${width}-${theme}`);
+  }
+  for (const width of [1440, 375]) {
+    const r = await open(`${page('projects-refined.html')}?theme=${theme}`, width);
+    log.push(`projects-refined ${width} ${theme} overflow ${r.overflow}`);
+    await save(`projects-refined-${width}-${theme}`);
+  }
 }
 console.log(log.join('\n'));
 proc.kill();
