@@ -9,8 +9,8 @@ const MAX_WEEKS = 53;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** Upper bounds of levels 0 to 3; anything above is level 4 (0, 1-2, 3-5, 6-9, 10+). */
-const LEVEL_MAX = [0, 2, 5, 9];
+/** Upper bounds of levels 0 to 3; anything above is level 4. Matches the shading on the GitHub profile (0, 1-9, 10-16, 17-23, 24+). */
+const LEVEL_MAX = [0, 9, 16, 23];
 
 export function level(count: number): 0 | 1 | 2 | 3 | 4 {
   const i = LEVEL_MAX.findIndex((max) => count <= max);

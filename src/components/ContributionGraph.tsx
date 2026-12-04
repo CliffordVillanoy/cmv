@@ -182,7 +182,7 @@ export default function ContributionGraph({ state }: { state: ContributionsState
                     {state.status === "ready" ? (
                       <>
                         <span className="font-semibold tabular-nums text-foreground">
-                          {(site.profileTotal ?? state.data.total).toLocaleString("en-US")}
+                          {state.data.total.toLocaleString("en-US")}
                         </span>{" "}
                         contributions in the last year
                       </>

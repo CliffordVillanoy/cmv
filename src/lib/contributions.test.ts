@@ -20,12 +20,12 @@ describe("level", () => {
   it.each([
     [0, 0],
     [1, 1],
-    [2, 1],
-    [3, 2],
-    [5, 2],
-    [6, 3],
-    [9, 3],
-    [10, 4],
+    [9, 1],
+    [10, 2],
+    [16, 2],
+    [17, 3],
+    [23, 3],
+    [24, 4],
     [250, 4],
   ])("%i contributions -> level %i", (count, expected) => expect(level(count)).toBe(expected));
 });
