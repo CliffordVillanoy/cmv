@@ -84,10 +84,24 @@ describe("page content", () => {
   it("renders every certification and experience entry; tiles carry names", () => {
     const { container } = render(<App />);
     expect(container.querySelectorAll("#role > div > ul:last-of-type > li")).toHaveLength(12);
-    expect(container.querySelectorAll('[aria-label="Tech stack"]')).toHaveLength(3);
+    // 3 experience rows + FlakeLens + Cura.
+    expect(container.querySelectorAll('[aria-label="Tech stack"]')).toHaveLength(5);
     expect(container.querySelector('li[title="Playwright"] .sr-only')?.textContent).toBe(
       "Playwright",
     );
+  });
+
+  it("experience timeline: one current row, no row borders, current role reads as text", () => {
+    const { container } = render(<App />);
+    const rows = [...container.querySelectorAll("#role li[data-current]")].filter((li) =>
+      li.className.includes("grid-cols-[11rem_1fr]"),
+    );
+    expect(rows).toHaveLength(3);
+    expect(rows.filter((r) => r.getAttribute("data-current") === "true")).toHaveLength(1);
+    expect(rows[0].getAttribute("data-current")).toBe("true");
+    expect(rows[0].textContent).toContain("2024 to present");
+    for (const r of rows)
+      expect(r.className).not.toMatch(/(^|\s)(border-t|border-b|last:border-b)/);
   });
 
   it("contact: LinkedIn is the only link, no mailto anywhere", () => {

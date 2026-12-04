@@ -7,15 +7,23 @@ interface Props {
   /** Position in a group; each step adds 70ms of delay. */
   index?: number;
   className?: string;
+  "data-current"?: boolean;
   children: ReactNode;
 }
 
-export default function Reveal({ as: Tag = "div", index = 0, className, children }: Props) {
+export default function Reveal({
+  as: Tag = "div",
+  index = 0,
+  className,
+  children,
+  ...data
+}: Props) {
   const { ref, shown } = useReveal<HTMLElement>();
   const style: CSSProperties = { transitionDelay: `${index * 70}ms` };
   return (
     <Tag
       ref={ref}
+      {...data}
       data-shown={shown}
       style={style}
       className={cn(

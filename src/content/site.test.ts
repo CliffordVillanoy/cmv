@@ -6,6 +6,7 @@ it("exports every content group the sections read", () => {
   expect(Object.keys(site).sort()).toEqual([
     "about",
     "certifications",
+    "comingSoon",
     "contact",
     "experience",
     "footer",
@@ -18,6 +19,7 @@ it("exports every content group the sections read", () => {
 it("has 3 experience entries, newest first, and 12 certifications", () => {
   expect(site.experience).toHaveLength(3);
   expect(site.experience[0].years).toBe("2024 to present");
+  expect(site.experience.filter((e) => e.current)).toEqual([site.experience[0]]);
   expect(site.certifications).toHaveLength(12);
 });
 

@@ -1,5 +1,6 @@
 // All page content lives here (D-04, D-26). Sections read it; components hold no copy except fixed labels.
 // Ported from docs/design/UX-002/src/page.html. Logo keys name files in src/assets/icons (checked by a test).
+import flakelens from "@/assets/images/flakelens.webp";
 
 export interface TechItem {
   name: string;
@@ -12,6 +13,8 @@ export interface Experience {
   role: string;
   organization: string;
   tech: TechItem[];
+  /** The role held now; drawn as the filled node on the timeline. */
+  current?: boolean;
 }
 
 export interface Certification {
@@ -29,6 +32,9 @@ export interface Project {
   description: string;
   /** Set only when the project name links out (FlakeLens). */
   url?: string;
+  tech?: TechItem[];
+  /** Screenshot beside the text. Missing: the text fills the cell. */
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface Hero {
@@ -52,6 +58,8 @@ export interface SiteContent {
   experience: Experience[];
   certifications: Certification[];
   projects: Project[];
+  /** Shown together in one Coming soon cell. */
+  comingSoon: Project[];
   about: string;
   contact: Contact;
   footer: string;
@@ -71,6 +79,7 @@ export const site: SiteContent = {
   experience: [
     {
       years: "2024 to present",
+      current: true,
       role: "Software Quality Assurance Engineer",
       organization: "Yondu Inc.",
       tech: [
@@ -197,13 +206,26 @@ export const site: SiteContent = {
       description:
         "A browser-based tool that helps Test Engineers identify, investigate, and prioritize flaky tests using historical Playwright CI execution reports.",
       url: "https://flakelens.pages.dev/",
+      tech: [{ name: "Playwright", icon: "playwright" }], // stack to be confirmed by the owner
+      image: {
+        src: flakelens,
+        alt: "FlakeLens home screen: a drop area for test report files with a sample data link.",
+        width: 1400,
+        height: 659,
+      },
     },
     {
       name: "Cura Playwright Automation Framework",
       status: "Ongoing",
       description:
         "A scalable end-to-end automation framework built with Playwright and TypeScript, focused on clean architecture, maintainability, and test scalability.",
+      tech: [
+        { name: "Playwright", icon: "playwright" },
+        { name: "TypeScript", icon: "typescript" },
+      ],
     },
+  ],
+  comingSoon: [
     { name: "QAEOps", status: "Coming soon", description: "More details coming soon." },
     { name: "Prodctv", status: "Coming soon", description: "More details coming soon." },
   ],
