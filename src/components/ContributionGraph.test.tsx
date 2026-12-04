@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ContributionsState } from "@/hooks/useContributions";
@@ -35,13 +36,15 @@ afterEach(() => {
 const cells = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>("button[data-i]")];
 
 describe("ready", () => {
-  it("renders every day with an exact-count aria-label and the API total", () => {
+  it("renders every day with an exact-count aria-label and the profile total", () => {
     const { container } = setup(ready);
     expect(cells(container)).toHaveLength(28);
     expect(cells(container)[0].getAttribute("aria-label")).toBe("0 contributions on Nov 1");
     expect(cells(container)[1].getAttribute("aria-label")).toBe("1 contribution on Nov 2");
     expect(cells(container)[27].getAttribute("aria-label")).toBe("27 contributions on Nov 28");
-    expect(screen.getByText("1,234").className).toContain("tabular-nums");
+    expect(screen.getByText(site.profileTotal!.toLocaleString("en-US")).className).toContain(
+      "tabular-nums",
+    );
     expect(container.textContent).toContain("contributions in the last year");
   });
 
