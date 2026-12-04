@@ -12,7 +12,6 @@ it("exports every content group the sections read", () => {
     "footer",
     "github",
     "hero",
-    "profileTotal",
     "projects",
   ]);
 });

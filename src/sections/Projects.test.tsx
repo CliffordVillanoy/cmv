@@ -6,7 +6,7 @@ import ProjectCard from "@/components/ProjectCard";
 import Projects from "./Projects";
 
 const body = {
-  total: 826,
+  total: 851,
   fetchedAt: "now",
   weeks: [{ days: [{ date: "2026-12-02", count: 4 }] }],
 };
@@ -111,7 +111,7 @@ describe("graph data", () => {
   it("shows the snapshot total when contributions.json loads", async () => {
     mockFetch(async () => new Response(JSON.stringify(body)));
     render(<Projects />);
-    expect(await screen.findByText(site.profileTotal!.toLocaleString("en-US"))).toBeTruthy();
+    expect(await screen.findByText("851")).toBeTruthy();
     expect(fetch).toHaveBeenCalledWith(
       `${import.meta.env.BASE_URL}contributions.json`,
       expect.anything(),

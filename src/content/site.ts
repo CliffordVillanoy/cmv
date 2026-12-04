@@ -65,8 +65,6 @@ export interface SiteContent {
   footer: string;
   /** Profile URL; the graph links here when its data is unavailable (D-25). */
   github: string;
-  /** Shown as the graph total instead of the API count. The API omits private contributions, so this is the profile figure, set by hand. */
-  profileTotal?: number;
 }
 
 export const site: SiteContent = {
@@ -241,5 +239,4 @@ export const site: SiteContent = {
   },
   footer: "CMV © 2026",
   github: "https://github.com/cliffordvillanoy",
-  profileTotal: 845,
 };
