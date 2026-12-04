@@ -50,7 +50,7 @@ The Projects section shows the 4 approved project cards and a contribution graph
 - FR-005: The graph renders the weeks that fit, newest on the right, and recomputes on resize.
 - FR-006: Tooltip and `aria-label` read "4 contributions on Dec 2", "1 contribution on ...", "0 contributions on ...".
 - FR-007: Keyboard: one tab stop (latest day), Left/Right move a week, Up/Down a day, Home/End first and last day.
-- FR-008: Total line shows the `total` from the API with `tabular-nums`. Shows whatever the API returns (D-34).
+- FR-008: Total line shows `site.profileTotal` when set (hand-set to the GitHub profile total, D-37), else the API `total`, with `tabular-nums`. The day squares always come from the API data, so they may sum to less than the total.
 - FR-009: Loading never shifts layout; failure shows the empty state with the GitHub link to `https://github.com/cliffordvillanoy`.
 
 ### Non-Functional Requirements
