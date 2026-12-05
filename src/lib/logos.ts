@@ -59,10 +59,11 @@ const byName = (files: Record<string, string>, darkFills: RegExp) =>
 export const techLogos = byName(tech, /fill="#(?:000|161614)"/g);
 export const providerLogos = byName(providers, /fill="#(?:181818|173361|252f3e|000|161614)"/gi);
 
-// Certified Tester seal: navy and white parts follow --seal and --seal-bg, which CertificationCard sets in dark mode.
+// Certified Tester seal: only the scalloped outer edge follows dark mode (--seal-edge, set by CertificationCard);
+// the inside keeps its own colors so the seal stays recognizable.
 const seal = "certified-tester-logo";
 if (providerLogos[seal])
-  providerLogos[seal] = providerLogos[seal]
-    .replace(/#221d5e/gi, "var(--seal,#221d5e)")
-    .replace(/#fff\b/gi, "var(--seal-bg,#fff)")
-    .replace(/#ededee/gi, "var(--seal-bg,#ededee)");
+  providerLogos[seal] = providerLogos[seal].replace(
+    /fill="#d0d2d3"/gi,
+    'fill="var(--seal-edge,#d0d2d3)"',
+  );

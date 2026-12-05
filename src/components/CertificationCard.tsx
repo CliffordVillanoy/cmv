@@ -20,7 +20,7 @@ export default function CertificationCard({ item, index }: { item: Certification
               className={cn(
                 "grid place-items-center [&>svg]:size-full",
                 item.logo === "certified-tester-logo"
-                  ? "size-full dark:[--seal-bg:var(--background)] dark:[--seal:var(--foreground)]"
+                  ? "size-full dark:[--seal-edge:var(--color-border)]"
                   : "size-[22px]",
               )}
             />
