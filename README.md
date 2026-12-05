@@ -40,7 +40,7 @@ The id-card button left of the theme button swaps the page for one business card
 
 ## Hosting (interim: GitHub Pages)
 
-Cloudflare no longer lets this account create Pages projects, so the site is on GitHub Pages for now (`.github/workflows/pages.yml`). There is no server, so the graph reads a build-time snapshot, `contributions.json`, written by `scripts/fetch-contributions.mjs` from the repo secret `CONTRIB_TOKEN` and repo variable `CONTRIB_LOGIN`, refreshed twice a week (Mon and Thu) or on demand. The Function below is kept for a return to Cloudflare. See `docs/ops/deploy.md`.
+Cloudflare no longer lets this account create Pages projects, so the site is on GitHub Pages for now (`.github/workflows/pages.yml`). There is no server, so the graph reads a static snapshot of the GitHub profile calendar, `public/contributions.json`, refreshed by hand (D-38). The Function below is kept for a return to Cloudflare. See `docs/ops/deploy.md`.
 
 ## Contribution graph and the Pages Function
 
