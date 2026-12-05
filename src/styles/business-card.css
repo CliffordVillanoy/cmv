@@ -206,9 +206,6 @@
   width: 1rem;
   height: 1rem;
 }
-.bc-flip:hover {
-  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
-}
 
 @media (max-width: 760px) and (orientation: portrait) {
   .bc {
