@@ -19,7 +19,9 @@ export default function CertificationCard({ item, index }: { item: Certification
               svg={logo}
               className={cn(
                 "grid place-items-center [&>svg]:size-full",
-                item.logo === "astqb" ? "size-full" : "size-[22px]",
+                item.logo === "certified-tester-logo"
+                  ? "size-full dark:[--seal-edge:var(--color-border)]"
+                  : "size-[22px]",
               )}
             />
           ) : (

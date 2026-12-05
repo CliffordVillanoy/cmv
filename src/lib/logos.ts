@@ -11,8 +11,35 @@ const providers = import.meta.glob("../assets/icons/providers/*.svg", {
   eager: true,
 }) as Record<string, string>;
 
+/** The site CSP blocks <style>, so turn class rules into presentation attributes. */
+function inlineClasses(svg: string): string {
+  const css = /<style>([\s\S]*?)<\/style>/.exec(svg)?.[1];
+  if (!css) return svg;
+  const attrs = new Map<string, string[]>();
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    const decls = body
+      .split(";")
+      .filter(Boolean)
+      .map((d) => d.split(":"))
+      .map(([prop, value]) => `${prop.trim()}="${value.trim()}"`);
+    for (const sel of selectors.split(",")) {
+      const name = sel.trim().slice(1); // ".cls-1" -> "cls-1"
+      attrs.set(name, [...(attrs.get(name) ?? []), ...decls]);
+    }
+  }
+  return svg
+    .replace(/<defs>[\s\S]*?<\/defs>/, "")
+    .replace(/\s(?:id|data-name)="[^"]*"/g, "")
+    .replace(/class="([^"]*)"/g, (_, names: string) =>
+      names
+        .split(/\s+/)
+        .flatMap((n) => attrs.get(n) ?? [])
+        .join(" "),
+    );
+}
+
 const clean = (raw: string) =>
-  raw
+  inlineClasses(raw)
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<title>[\s\S]*?<\/title>/g, "")
     // style attributes are blocked by the site CSP (public/_headers); drop the elements they hid
@@ -31,3 +58,12 @@ const byName = (files: Record<string, string>, darkFills: RegExp) =>
 
 export const techLogos = byName(tech, /fill="#(?:000|161614)"/g);
 export const providerLogos = byName(providers, /fill="#(?:181818|173361|252f3e|000|161614)"/gi);
+
+// Certified Tester seal: only the scalloped outer edge follows dark mode (--seal-edge, set by CertificationCard);
+// the inside keeps its own colors so the seal stays recognizable.
+const seal = "certified-tester-logo";
+if (providerLogos[seal])
+  providerLogos[seal] = providerLogos[seal].replace(
+    /fill="#d0d2d3"/gi,
+    'fill="var(--seal-edge,#d0d2d3)"',
+  );

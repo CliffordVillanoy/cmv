@@ -133,7 +133,7 @@ export const site: SiteContent = {
     {
       title: "Certified Tester Foundation Level (CTFL)",
       provider: "ASTQB - ISTQB in the U.S.",
-      logo: "astqb",
+      logo: "certified-tester-logo",
       verifyUrl: "https://atsqa.org/certified-testers/profile/24c932525991458a90c9f8f704770b57",
     },
     {
