@@ -43,7 +43,7 @@ export default function Hero() {
         height={720}
         fetchPriority="high"
         style={line(2)}
-        className="hero-line block h-auto w-[clamp(16rem,42vw,34rem)] max-[760px]:w-[min(18rem,80%)] min-[1100px]:-mr-16"
+        className="hero-line block h-auto w-[clamp(16rem,42vw,34rem)] max-[760px]:w-[min(18rem,80%)] max-[760px]:justify-self-center min-[1100px]:-mr-16"
       />
     </section>
   );

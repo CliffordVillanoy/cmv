@@ -21,6 +21,7 @@ npm test
 | `src/content/site.ts` | All page content, typed. Edit here, not in components. |
 | `src/styles/tokens.css` | UX-002 tokens (verbatim) + shadcn variable mapping. Source of truth: `docs/design/UX-002/tokens.css`; a test fails on drift. |
 | `src/styles/fonts.css`, `public/fonts/` | Self-hosted Open Sans 400/600/700 (OFL). |
+| `src/components/BusinessCard.tsx`, `src/styles/business-card.css` | Business mode card (see below). |
 | `src/lib/theme.ts` | Theme resolve/store. `index.html` has the matching pre-paint script. |
 | `src/assets/` | Icons and images (copies of repo-level `assets/`, which the UX-002 build script still reads). |
 | `docs/` | Specs, decisions, design hand-off. |
@@ -28,6 +29,10 @@ npm test
 ## Theme
 
 Dark mode keys on `[data-theme="dark"]` on `<html>`. First visit follows the system; the choice is stored in `localStorage` as `cmv-theme`. Motion tokens go to 0ms under `prefers-reduced-motion` or `data-motion="reduce"`.
+
+## Business mode
+
+The id-card button left of the theme button swaps the page for one business card: front is the hero banner, back is the contact page (LinkedIn only, CTFL badge). Click, Enter or Space flips it; Esc or the back button flips it back; the hidden face is `inert`. State is in `App` only: every load opens the portfolio, nothing is stored, and there is no URL flag. Copy lives in `site.business` and `site.hero`. Phone tilt is a separate follow-up ticket and is not built.
 
 ## Adding shadcn components
 

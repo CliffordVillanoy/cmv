@@ -1,3 +1,5 @@
+import { useState } from "react";
+import BusinessCard from "@/components/BusinessCard";
 import Footer from "@/components/Footer";
 import Header from "@/components/header/Header";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -8,7 +10,13 @@ import Projects from "@/sections/Projects";
 import Role from "@/sections/Role";
 
 export default function App() {
-  const { active, select } = useActiveSection();
+  const [business, setBusiness] = useState(false);
+  const { active, select } = useActiveSection(!business);
+  // Both directions land at the top; entering resets scroll, leaving restores the portfolio there.
+  const toggleBusiness = () => {
+    setBusiness((b) => !b);
+    select(null);
+  };
   return (
     <>
       <a
@@ -17,15 +25,28 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Header active={active} onSelect={select} />
-      <main id="main">
-        <Hero />
-        <Role />
-        <Projects />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
+      <Header
+        active={active}
+        onSelect={select}
+        business={business}
+        onToggleBusiness={toggleBusiness}
+      />
+      {business ? (
+        <main id="main">
+          <BusinessCard />
+        </main>
+      ) : (
+        <>
+          <main id="main">
+            <Hero />
+            <Role />
+            <Projects />
+            <About />
+            <Contact />
+          </main>
+          <Footer />
+        </>
+      )}
     </>
   );
 }
