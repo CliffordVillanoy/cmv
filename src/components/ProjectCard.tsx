@@ -14,7 +14,7 @@ function Item({ project, lead }: { project: Project; lead: boolean }) {
       className={cn(
         "grid content-start gap-(--space-2)",
         image &&
-          "grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-(--space-4) max-[720px]:grid-cols-1",
+          "grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-(--space-3) max-[720px]:grid-cols-1",
       )}
     >
       <div className="grid content-center gap-(--space-2)">
@@ -68,7 +68,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       as="article"
       index={index}
       className={cn(
-        "grid rounded-lg border border-border bg-card p-(--space-4) shadow-(shadow:--shadow-sm)",
+        "grid rounded-lg border border-border bg-card p-(--space-3) shadow-(shadow:--shadow-sm)",
         lead && "col-span-full",
       )}
     >
