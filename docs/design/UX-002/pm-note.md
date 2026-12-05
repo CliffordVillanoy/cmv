@@ -65,7 +65,7 @@ The user asked Project Planning to draft the ticket. Do not start development ye
 - The card back stays LinkedIn only (D-03).
 - The back keeps the ISTQB CTFL badge (`assets/images/istqb-ctfl.png`); Role keeps the ASTQB seal.
 - Row 62 in `changes-from-ux-001.md` stays "Proposal" until the user formally approves it.
-- DEV-008 is live (PR 13). The phone tilt idea was removed from the plan (D-41); the card is flip only.
+- DEV-008 is live (PR 13). The card is flip only (D-41).
 - Still open: a Playwright check for the flip (keyboard and click) is suggested for SQA.
 
 **Assets to add.** `assets/icons/ui/id-card.svg`, `assets/icons/ui/flip.svg`, `assets/images/istqb-ctfl.png` (all in the repo). `build.mjs` now also reads `.png` and `.jpg` for `{{img:}}`.
