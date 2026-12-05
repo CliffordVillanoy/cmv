@@ -95,11 +95,15 @@
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
+/* Mirrors .bc-flip on the back: same 44px box, same padding from the card edge. */
 .bc-chip {
   position: absolute;
   left: var(--space-5);
-  bottom: var(--space-4);
-  display: inline-flex;
+  bottom: var(--space-5);
+  display: inline-grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
   color: var(--color-accent);
   pointer-events: none;
 }
@@ -281,6 +285,7 @@
   }
   .bc-chip {
     left: var(--space-2);
+    bottom: var(--space-2);
   }
   .bc-back {
     padding: var(--space-2);
@@ -326,7 +331,7 @@
   }
   .bc-chip {
     left: var(--space-4);
-    bottom: var(--space-3);
+    bottom: var(--space-4);
   }
 }
 
