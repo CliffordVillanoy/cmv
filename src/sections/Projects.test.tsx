@@ -25,24 +25,26 @@ afterEach(() => {
 });
 
 describe("bento grid", () => {
-  it("renders exactly three cells: FlakeLens, Cura, one Coming soon cell", () => {
+  it("renders four separate cells: FlakeLens, Cura, QAEOps, Prodctv", () => {
     mockFetch(() => new Promise(() => {}));
     const { container } = render(<Projects />);
-    const grid = container.querySelector("#projects article")!.parentElement!;
-    expect(grid.children).toHaveLength(3);
-    const [flake, cura, soon] = [...grid.children] as HTMLElement[];
+    const cells = [...container.querySelectorAll<HTMLElement>("#projects article")];
+    expect(cells).toHaveLength(4);
+    const [flake, cura, qae, prod] = cells;
     expect(within(flake).getByRole("heading", { level: 3 }).textContent).toBe(
       "FlakeLens (opens in a new tab)",
     );
     expect(within(cura).getByRole("heading", { level: 3 }).textContent).toBe(site.projects[1].name);
-    expect(
-      within(soon)
-        .getAllByRole("heading", { level: 3 })
-        .map((h) => h.textContent),
-    ).toEqual(["QAEOps", "Prodctv"]);
-    expect(
-      [...soon.querySelectorAll("span")].filter((s) => s.textContent === "Coming soon"),
-    ).toHaveLength(2);
+    for (const [cell, name] of [
+      [qae, "QAEOps"],
+      [prod, "Prodctv"],
+    ] as const) {
+      expect(within(cell).getByRole("heading", { level: 3 }).textContent).toBe(name);
+      expect(within(cell).getByText("Coming soon")).toBeTruthy();
+    }
+    // Coming soon cells share the right column, stacked; no divider inside a cell.
+    expect(qae.parentElement).toBe(prod.parentElement);
+    expect(qae.className).not.toContain("border-t");
   });
 
   it("FlakeLens spans both columns and shows a lazy, sized screenshot with alt text", () => {
@@ -92,18 +94,10 @@ describe("ProjectCard edge cases", () => {
   const plain = { name: "Solo", status: "Ongoing" as const, description: "No picture." };
 
   it("without an image there is no <img> and no tech list", () => {
-    const { container } = render(<ProjectCard projects={[plain]} index={0} />);
+    const { container } = render(<ProjectCard project={plain} index={0} />);
     expect(container.querySelector("img")).toBeNull();
     expect(container.querySelector('[aria-label="Tech stack"]')).toBeNull();
     expect(container.querySelector("article")!.className).not.toContain("col-span-full");
-  });
-
-  it("a one-item Coming soon list renders as a single cell without a divider", () => {
-    const { container } = render(
-      <ProjectCard projects={[{ ...plain, status: "Coming soon" }]} index={0} />,
-    );
-    expect(container.querySelectorAll("h3")).toHaveLength(1);
-    expect(container.querySelector("article")!.className).not.toContain("border-t");
   });
 });
 
