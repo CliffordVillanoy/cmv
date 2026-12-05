@@ -19,7 +19,9 @@ export default function CertificationCard({ item, index }: { item: Certification
               svg={logo}
               className={cn(
                 "grid place-items-center [&>svg]:size-full",
-                item.logo === "astqb" ? "size-full" : "size-[22px]",
+                item.logo === "astqb"
+                  ? "size-full [&>svg]:[clip-path:circle(50%)]" // seal image has an opaque light square: clip it to the circle so the tile shows through
+                  : "size-[22px]",
               )}
             />
           ) : (
