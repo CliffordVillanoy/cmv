@@ -58,17 +58,16 @@ The user asked Project Planning to draft the ticket. Do not start development ye
 4. The back matches the front's colors. The whole back flips back on click except the LinkedIn link, which opens in a new tab. Esc and the flip button also flip back.
 5. The 3D turn takes 700ms; reduced motion gives a 150ms cross-fade. The hidden face is `inert`; focus moves with the flip.
 6. The card is 7:4 on desktop and 3:4 below 760px with no horizontal overflow at 375, 768 and 1440. The CTFL badge is the same size as the front portrait (shared width), both scale with the card, and on portrait phones both sit centered low on the card (portrait 6px lower than the badge).
-7. **PARKED (D-41, DEV-009):** phone tilt is not built; the card stays flat. If it resumes, D-40 applies. On portrait phones the card follows the phone's tilt up to 8 degrees (device orientation; iOS permission requested on the business button tap; off with reduced motion, on desktop and in landscape; falls back to flat).
-8. Leaving business mode returns to the portfolio at the top with the front face showing.
+7. Leaving business mode returns to the portfolio at the top with the front face showing.
 
 **Decided (D-39, DEV-008 drafted at `docs/specs/DEV-008-business-mode-card.md`; development waits for the user's go).**
 - Every visit opens the portfolio. Business mode is only an option the visitor clicks. No localStorage, no URL flag.
 - The card back stays LinkedIn only (D-03).
 - The back keeps the ISTQB CTFL badge (`assets/images/istqb-ctfl.png`); Role keeps the ASTQB seal.
 - Row 62 in `changes-from-ux-001.md` stays "Proposal" until the user formally approves it.
-- Phone tilt is parked (D-41). DEV-008 is live (PR 13).
+- DEV-008 is live (PR 13). The phone tilt idea was removed from the plan (D-41); the card is flip only.
 - Still open: a Playwright check for the flip (keyboard and click) is suggested for SQA.
 
 **Assets to add.** `assets/icons/ui/id-card.svg`, `assets/icons/ui/flip.svg`, `assets/images/istqb-ctfl.png` (all in the repo). `build.mjs` now also reads `.png` and `.jpg` for `{{img:}}`.
 
-**Not verified.** Phone tilt on a real iOS and Android device (only simulated events were tested), flip animation in motion, real-device touch, screen reader, and the 375 back frame after the last color change.
+**Not verified.** Flip animation in motion, real-device touch, screen reader, and the 375 back frame after the last color change.
