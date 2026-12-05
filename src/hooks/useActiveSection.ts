@@ -28,7 +28,7 @@ function jump(id: SectionId | null, behavior?: ScrollBehavior): boolean {
 }
 
 /** Tracks the section in view (null = top), keeps the tab title in sync, and handles nav clicks. */
-export function useActiveSection() {
+export function useActiveSection(enabled = true) {
   const [active, setActive] = useState<SectionId | null>(deepLink);
   // A nav click wins over scroll tracking until the visitor scrolls by hand.
   const clicked = useRef(deepLink() !== null);
@@ -43,8 +43,13 @@ export function useActiveSection() {
     setActive(id);
   }, []);
 
+  const booted = useRef(false);
+
+  // Re-runs when the sections remount (leaving business mode) so the new nodes are observed.
   useEffect(() => {
-    const initial = deepLink();
+    if (!enabled) return;
+    const initial = booted.current ? null : deepLink();
+    booted.current = true;
     if (initial) jump(initial, "auto");
 
     const release = () => {
@@ -83,7 +88,7 @@ export function useActiveSection() {
       removeEventListener("scroll", onScroll);
       io.disconnect();
     };
-  }, []);
+  }, [enabled]);
 
   return { active, select };
 }

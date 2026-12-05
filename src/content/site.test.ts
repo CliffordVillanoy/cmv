@@ -5,6 +5,7 @@ import { site } from "./site";
 it("exports every content group the sections read", () => {
   expect(Object.keys(site).sort()).toEqual([
     "about",
+    "business",
     "certifications",
     "comingSoon",
     "contact",
