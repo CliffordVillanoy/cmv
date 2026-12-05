@@ -14,7 +14,7 @@ function Item({ project, lead }: { project: Project; lead: boolean }) {
       className={cn(
         "grid content-start gap-(--space-2)",
         image &&
-          "grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-(--space-4) max-[720px]:grid-cols-1",
+          "grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-(--space-3) max-[720px]:grid-cols-1",
       )}
     >
       <div className="grid content-center gap-(--space-2)">
@@ -60,24 +60,19 @@ function Item({ project, lead }: { project: Project; lead: boolean }) {
   );
 }
 
-// One bento cell. One project = article; several = one cell split by 1px dividers (Coming soon).
-export default function ProjectCard({ projects, index }: { projects: Project[]; index: number }) {
-  const group = projects.length > 1;
-  const lead = !group && projects[0]?.image !== undefined;
+// One bento cell per project. The lead one (with a screenshot) spans both columns.
+export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const lead = project.image !== undefined;
   return (
     <Reveal
-      as={group ? "div" : "article"}
+      as="article"
       index={index}
       className={cn(
-        "grid rounded-lg border border-border bg-card p-(--space-4) shadow-(shadow:--shadow-sm)",
+        "grid rounded-lg border border-border bg-card p-(--space-3) shadow-(shadow:--shadow-sm)",
         lead && "col-span-full",
-        group &&
-          "auto-rows-fr gap-(--space-3) [&>*+*]:border-t [&>*+*]:border-border [&>*+*]:pt-(--space-3)",
       )}
     >
-      {projects.map((p) => (
-        <Item key={p.name} project={p} lead={lead} />
-      ))}
+      <Item project={project} lead={lead} />
     </Reveal>
   );
 }

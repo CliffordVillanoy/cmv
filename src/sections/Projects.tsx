@@ -10,11 +10,15 @@ export default function Projects() {
   return (
     <Section id="projects" title={sections[1].label}>
       <ContributionGraph state={contributions} />
-      <div className="mx-auto grid max-w-[56rem] grid-cols-[repeat(2,minmax(0,1fr))] gap-(--space-3) max-[720px]:grid-cols-1">
+      <div className="mx-auto grid max-w-[56rem] grid-cols-[repeat(2,minmax(0,1fr))] gap-(--space-2) max-[720px]:grid-cols-1">
         {site.projects.map((project, i) => (
-          <ProjectCard key={project.name} projects={[project]} index={i} />
+          <ProjectCard key={project.name} project={project} index={i} />
         ))}
-        <ProjectCard projects={site.comingSoon} index={site.projects.length} />
+        <div className="grid grid-rows-2 gap-(--space-2)">
+          {site.comingSoon.map((project, i) => (
+            <ProjectCard key={project.name} project={project} index={site.projects.length + i} />
+          ))}
+        </div>
       </div>
     </Section>
   );
