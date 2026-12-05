@@ -73,6 +73,13 @@ for (const theme of ['light', 'dark']) {
     log.push(`projects-refined ${width} ${theme} overflow ${r.overflow}`);
     await save(`projects-refined-${width}-${theme}`);
   }
+  for (const width of [1440, 375]) {
+    for (const [name, qs] of [['portfolio', 'mode=portfolio'], ['front', 'mode=business'], ['back', 'mode=business&side=back']]) {
+      const r = await open(`${page('business-card.html')}?theme=${theme}&static=1&${qs}`, width);
+      log.push(`business-card ${name} ${width} ${theme} overflow ${r.overflow}`);
+      await save(`business-card-${name}-${width}-${theme}`);
+    }
+  }
 }
 console.log(log.join('\n'));
 proc.kill();

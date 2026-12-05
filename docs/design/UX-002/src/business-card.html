@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CMV | Business mode (draft)</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+/* Business mode draft. Review only: move into components.css when approved. Tokens only, no new values except card geometry. */
+
+/* nav button: same family as the theme button */
+.biz-btn { position: relative; transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.biz-btn:hover, .biz-btn.is-hover { color: var(--color-accent); }
+.biz-btn.is-on, html[data-mode="business"] .biz-btn { color: var(--color-accent); }
+.biz-btn::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; background: var(--color-tooltip-bg); color: var(--color-tooltip-text); font-size: var(--fs-xs); font-weight: var(--fw-semibold); padding: 8px 12px; border-radius: var(--radius-sm); box-shadow: var(--shadow-tooltip); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-2px); transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.biz-btn:hover::after, .biz-btn:focus-visible::after, .biz-btn.is-hover::after { opacity: 1; transform: none; }
+html[data-mode="business"] .nav-link, html[data-mode="business"] .menu-btn, html[data-mode="business"] .wordmark { display: none; }
+html[data-mode="business"] .nav .wrap { justify-content: flex-end; }
+
+/* stage */
+.stage { min-height: calc(100svh - var(--nav-height)); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: var(--space-3); padding: var(--space-4) var(--gutter) var(--space-5); }
+.card { --room: calc(100svh - var(--nav-height) - var(--space-6)); width: min(56rem, 100%, max(36rem, calc(var(--room) * 7 / 4))); perspective: 1800px; }
+.card-inner { --media-w: calc((100cqw - 5rem) * 0.38); container-type: inline-size; display: grid; aspect-ratio: 7 / 4; transform-style: preserve-3d; transition: transform 700ms var(--ease); }
+.card[data-side="back"] .card-inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; position: relative; min-width: 0; min-height: min-content; border-radius: var(--radius); border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-md); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* front: the hero banner */
+.front { background: var(--color-surface); display: grid; grid-template-columns: minmax(0, 1fr) 38%; align-items: center; padding-left: var(--space-5); padding-right: var(--space-4); }
+.front-copy { min-width: 0; }
+.front .mark { position: absolute; top: var(--space-4); left: var(--space-5); font-weight: var(--fw-bold); font-size: var(--fs-xs); letter-spacing: var(--tracking-wordmark); color: var(--color-muted); }
+.front h1 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.4375rem); font-weight: var(--fw-bold); letter-spacing: var(--tracking-hero); line-height: var(--lh-tight); margin-bottom: var(--space-2); }
+.front .title { font-size: 1.375rem; font-weight: var(--fw-semibold); color: var(--color-accent); letter-spacing: var(--tracking-heading); margin-bottom: var(--space-2); }
+.front .portrait { align-self: center; width: var(--media-w); height: auto; display: block; }
+.flip-hit { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; }
+.flip-hit:focus-visible { outline: none; }
+.front:has(.flip-hit:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.flip-chip { position: absolute; left: var(--space-5); bottom: var(--space-4); display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-accent); pointer-events: none; }
+.flip-chip .icon { width: 1rem; height: 1rem; transition: transform var(--dur-slow) var(--ease); }
+.front:has(.flip-hit:hover) .flip-chip .icon { transform: scaleX(-1); }
+
+/* back: the contact page */
+.back { cursor: pointer; transform: rotateY(180deg); background: var(--color-surface); color: var(--color-text); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding: var(--space-5); }
+.back-top { color: var(--color-muted); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); font-size: var(--fs-xs); letter-spacing: var(--tracking-wordmark); font-weight: var(--fw-bold); }
+.back-top span:last-child { letter-spacing: 0; font-weight: var(--fw-semibold); }
+.back-mid { align-self: center; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-width: 0; padding-right: clamp(1rem, 5%, 3rem); }
+.back h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4375rem); font-weight: var(--fw-bold); letter-spacing: var(--tracking-hero); line-height: 1.15; max-width: 22ch; }
+.cert-badge { flex: 0 0 var(--media-w); width: var(--media-w); aspect-ratio: 1; display: block; }
+.cert-badge img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.back-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.in-link { cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: var(--target-min); color: inherit; font-size: 0.9375rem; font-weight: var(--fw-semibold); text-decoration: none; }
+.in-link:hover { color: var(--color-accent); }
+.in-link .icon { width: 1.125rem; height: 1.125rem; }
+.flip-back { display: inline-grid; place-items: center; width: var(--target-min); height: var(--target-min); background: transparent; border: 0; border-radius: var(--radius-sm); color: inherit; font: var(--fw-semibold) var(--fs-xs)/1 var(--font-sans); cursor: pointer; }
+.flip-back .icon { width: 1rem; height: 1rem; }
+.flip-back { color: var(--color-accent); }
+.flip-back:hover { background: color-mix(in srgb, var(--color-accent) 8%, transparent); }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .card { width: min(100%, 32rem, max(16rem, calc(var(--room) * 3 / 4))); }
+  .card-inner { aspect-ratio: 3 / 4; }
+  .front { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; padding: var(--space-5) var(--space-3) 0; }
+  .front .mark { left: var(--space-3); top: var(--space-3); }
+  .front-copy { padding-top: var(--space-2); }
+  .card-inner { --media-w: calc((100cqw - 3rem) * 0.62); --face-pad: var(--space-3); }
+  .front .portrait { width: calc(var(--media-w) * 0.85); justify-self: center; align-self: end; margin-bottom: calc(var(--face-pad) + var(--target-min) + var(--space-2) + 1.375rem); }
+  .flip-chip { left: var(--space-3); bottom: var(--space-3); }
+  .back { padding: var(--space-3); }
+  .back-top { flex-wrap: wrap; }
+  .in-link { font-size: 0.8125rem; gap: 8px; }
+  .in-link .icon { width: 1rem; height: 1rem; }
+  .back-mid { flex-direction: column; align-items: flex-start; justify-content: space-between; align-self: stretch; gap: var(--space-3); padding: var(--space-3) 0 var(--space-2); }
+  .cert-badge { flex: none; align-self: center; width: calc(var(--media-w) * 0.85); margin-bottom: 1.75rem; }
+}
+@media (max-width: 380px) { .card-inner { --media-w: calc((100cqw - 2rem) * 0.62); --face-pad: var(--space-2); } .front { padding-inline: var(--space-2); } .front .mark { left: var(--space-2); } .flip-chip { left: var(--space-2); } .back { padding: var(--space-2); } .front h1 { font-size: 1.5rem; } .front .title { font-size: 1.125rem; } .back h2 { font-size: 1.25rem; } .in-link { font-size: var(--fs-xs); gap: 8px; min-width: 0; overflow-wrap: anywhere; } .back-foot { gap: var(--space-1); } }
+@media (max-height: 520px) { .stage { padding-block: var(--space-2); } }
+@media (max-width: 760px) and (orientation: landscape) { .card-inner { --media-w: calc((100cqw - 3.5rem) * 0.38); } .front { padding-left: var(--space-4); padding-right: var(--space-3); } .back { padding: var(--space-4); } .front .mark { left: var(--space-4); top: var(--space-3); } .flip-chip { left: var(--space-4); bottom: var(--space-3); } }
+/* reduced motion: no 3D turn, faces cross-fade */
+@media (prefers-reduced-motion: reduce) { .card-inner { transition: none; transform: none !important; } .face { transition: opacity 150ms linear; } .back { transform: none; opacity: 0; } .card[data-side="back"] .back { opacity: 1; } .card[data-side="back"] .front { opacity: 0; } }
+:root[data-motion="reduce"] .card-inner { transition: none; transform: none !important; }
+:root[data-motion="reduce"] .face { transition: opacity 150ms linear; }
+:root[data-motion="reduce"] .back { transform: none; opacity: 0; }
+:root[data-motion="reduce"] .card[data-side="back"] .back { opacity: 1; }
+:root[data-motion="reduce"] .card[data-side="back"] .front { opacity: 0; }
+:root[data-static] .card-inner { transition: none; }
+
+/* review specimen */
+.spec { border-top: var(--border-width) solid var(--color-border); padding-block: var(--space-5); }
+.spec h2 { font-size: var(--fs-md); margin-bottom: var(--space-1); }
+.spec > .wrap > p { color: var(--color-muted); font-size: var(--fs-sm); margin-bottom: var(--space-4); max-width: 60ch; }
+.spec-row { display: flex; gap: var(--space-5); flex-wrap: wrap; align-items: flex-start; padding-bottom: var(--space-5); }
+.spec figure { display: grid; gap: var(--space-2); justify-items: start; }
+.spec figcaption { font-size: var(--fs-xs); color: var(--color-muted); }
+.spec .pair { display: flex; gap: var(--space-1); position: relative; }
+.spec .pair .biz-btn::after { right: auto; left: 50%; transform: translate(-50%, -2px); }
+.spec .pair .biz-btn:hover::after, .spec .pair .biz-btn.is-hover::after { transform: translate(-50%, 0); }
+.spec .pair .is-focus { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.spec figure:has(.is-hover) figcaption { margin-top: var(--space-3); }
+[hidden] { display: none !important; }
+html[data-mode="business"] .spec { display: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="CMV, back to top">CMV</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="#role">Role</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <button class="icon-btn biz-btn" id="biz" type="button" aria-label="Switch to business mode" data-tip="Business mode">{{icon:id-card}}</button>
+      <button class="icon-btn theme-btn" id="theme" type="button" aria-label="Switch to dark theme">{{icon:sun|sun}}{{icon:moon|moon}}</button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">{{icon:menu}}</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- portfolio mode (current hero, unchanged) -->
+  <div id="view-portfolio">
+    <section class="hero wrap" id="top" aria-labelledby="hero-name">
+      <div class="hero-copy">
+        <h1 id="hero-name">Beyond the Build.</h1>
+        <p class="title">Building software. Automating quality.</p>
+        <p class="intro">I bridge software testing and engineering to ensure the quality and reliability of B2B and B2C applications. Through hands-on testing, technical problem-solving, and test automation, I strive to improve testing processes and integrate quality throughout the software development lifecycle.</p>
+        <p class="slogan">Feel free to explore my portfolio or reach out.</p>
+      </div>
+      <img class="hero-photo" src="{{img:portrait}}" alt="Portrait of the portfolio owner" width="720" height="708">
+    </section>
+
+    <section class="spec" aria-labelledby="spec-h">
+      <div class="wrap">
+        <h2 id="spec-h">Business mode button (review only)</h2>
+        <p>Sits left of the theme button, same 44px round target. Icon-only, so the name shows in a tooltip on hover and focus. The icon never changes; the accent colour shows the mode is on.</p>
+        <div class="spec-row">
+          <figure><div class="pair"><button class="icon-btn biz-btn" type="button" aria-label="Switch to business mode" data-tip="Business mode" tabindex="-1">{{icon:id-card}}</button><button class="icon-btn theme-btn" type="button" aria-label="Switch to dark theme" tabindex="-1">{{icon:sun|sun}}{{icon:moon|moon}}</button></div><figcaption>Default, next to the theme button</figcaption></figure>
+          <figure><div class="pair"><button class="icon-btn biz-btn is-hover" type="button" aria-label="Switch to business mode" data-tip="Business mode" tabindex="-1">{{icon:id-card}}</button></div><figcaption>Hover, tooltip</figcaption></figure>
+          <figure><div class="pair"><button class="icon-btn biz-btn is-focus" type="button" aria-label="Switch to business mode" data-tip="Business mode" tabindex="-1">{{icon:id-card}}</button></div><figcaption>Keyboard focus</figcaption></figure>
+          <figure><div class="pair"><button class="icon-btn biz-btn is-on" type="button" aria-label="Switch to portfolio mode" data-tip="Portfolio mode" tabindex="-1">{{icon:id-card}}</button></div><figcaption>Business mode on</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- business mode: card -->
+  <div id="view-business" hidden>
+    <section class="stage" aria-label="Business card">
+      <div class="card" id="card" data-side="front">
+        <div class="card-inner">
+          <div class="face front" id="face-front">
+            <span class="mark" aria-hidden="true">CMV</span>
+            <div class="front-copy">
+              <h1>Beyond the Build.</h1>
+              <p class="title">Building software. Automating quality.</p>
+            </div>
+            <img class="portrait" src="{{img:portrait}}" alt="Portrait of the portfolio owner" width="720" height="708">
+            <span class="flip-chip" aria-hidden="true">{{icon:flip}}</span>
+            <button class="flip-hit" id="flip" type="button" aria-label="Flip the card to show contact details"></button>
+          </div>
+          <div class="face back" id="face-back" inert>
+            <div class="back-top"><span>CMV</span><span>ISTQB CTFL | SQA Engineer</span></div>
+            <div class="back-mid">
+              <h2>For any testing automation related roles, feel free to reach out.</h2>
+              <span class="cert-badge" role="img" aria-label="ISTQB Certified Tester Foundation Level"><img src="{{img:istqb-ctfl}}" alt="" width="525" height="530"></span>
+            </div>
+            <div class="back-foot">
+              <a class="in-link" href="https://www.linkedin.com/in/clffmv/" target="_blank" rel="noopener noreferrer">{{linkedin}}linkedin.com/in/clffmv<span class="sr-only"> (opens in a new tab)</span></a>
+              <button class="flip-back" id="flip-back" type="button" aria-label="Flip the card back to the front">{{icon:flip}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+{{proto}}
+<script>
+(() => {
+  const R = document.documentElement, q = new URLSearchParams(location.search);
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  const $ = id => document.getElementById(id);
+  const theme = $('theme'), biz = $('biz'), card = $('card'), front = $('face-front'), back = $('face-back');
+  const cur = () => R.dataset.theme || (darkMq.matches ? 'dark' : 'light');
+  const tLabel = () => theme.setAttribute('aria-label', `Switch to ${cur() === 'dark' ? 'light' : 'dark'} theme`);
+  const t0 = q.get('theme'); if (t0) R.dataset.theme = t0; tLabel();
+  theme.addEventListener('click', () => { R.dataset.theme = cur() === 'dark' ? 'light' : 'dark'; tLabel(); });
+  if (q.get('static')) R.dataset.static = '';
+
+  function side(s, focus) {
+    card.dataset.side = s;
+    front.inert = s === 'back'; back.inert = s !== 'back';
+    if (focus) ($(s === 'back' ? 'flip-back' : 'flip')).focus({ preventScroll: true });
+  }
+  function mode(m) {
+    R.dataset.mode = m;
+    $('view-portfolio').hidden = m === 'business'; $('view-business').hidden = m !== 'business';
+    const on = m === 'business';
+    biz.setAttribute('aria-label', on ? 'Switch to portfolio mode' : 'Switch to business mode');
+    biz.dataset.tip = on ? 'Portfolio mode' : 'Business mode';
+    if (!on) side('front');
+  }
+
+  biz.addEventListener('click', () => mode(R.dataset.mode === 'business' ? 'portfolio' : 'business'));
+  $('flip').addEventListener('click', () => side('back', true));
+  $('flip-back').addEventListener('click', () => side('front', true));
+  back.addEventListener('click', e => { if (!e.target.closest('a, button')) side('front'); }); // whole back flips, except the LinkedIn link
+  addEventListener('keydown', e => { if (e.key === 'Escape' && card.dataset.side === 'back') side('front', true); });
+  mode(q.get('mode') === 'business' ? 'business' : 'portfolio');
+  if (q.get('side') === 'back') side('back');
+})();
+</script>
+</body>
+</html>

@@ -156,20 +156,19 @@ p { max-width: var(--measure); text-wrap: pretty; }
 .proj-link:hover { color: var(--color-accent); text-decoration: none; }
 .status { flex: none; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-accent); line-height: 1.6; }
 .status.soon { color: var(--color-muted); }
-.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 56rem; margin-inline: auto; }
-.cell { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: var(--space-4); display: grid; gap: var(--space-2); align-content: start; position: relative; }
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); max-width: 56rem; margin-inline: auto; }
+.cell { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: var(--space-3); display: grid; gap: var(--space-2); align-content: start; position: relative; }
 .cell .proj-name { font-size: var(--fs-md); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-heading); }
 .cell .stack { gap: 6px; }
 .cell .tile { width: 32px; height: 32px; }
 .cell .tile .tech-icon { width: 18px; height: 18px; }
-.c-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: center; padding: var(--space-4); }
+.c-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3); align-items: center; padding: var(--space-3); }
 .c-lead .c-text { display: grid; gap: var(--space-2); align-content: center; }
 .c-lead .proj-name { font-size: var(--fs-lg); }
 .c-lead .shot { width: 100%; height: auto; border-radius: var(--radius-sm); border: var(--border-width) solid var(--color-border); display: block; }
 .cell p { font-size: var(--fs-sm); }
-.c-soon { grid-template-rows: 1fr 1fr; gap: var(--space-3); align-content: stretch; }
-.c-soon .soon-item { display: grid; gap: 4px; align-content: center; }
-.c-soon .soon-item + .soon-item { border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-3); }
+.soon-col { display: grid; grid-template-rows: 1fr 1fr; gap: var(--space-2); }
+.c-soon { align-content: center; }
 .proj-link::after { content: ""; position: absolute; inset: 0; }
 .proj-head { flex-direction: row !important; justify-content: space-between; align-items: baseline; }
 .proj-head .status { white-space: nowrap; }

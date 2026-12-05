@@ -14,6 +14,7 @@ Build every section from this file, `tokens.css`, `fonts.css` and `components.cs
 | `mockups/index.html`, `mockups/states.html` | Static design and state sheet |
 | `prototype/index.html` | Same page as `mockups/` (the prototype panel was removed) |
 | `png/` | `{width}-{theme}-{section}.png`, plus `-full`, `menu-open`, `graph-empty`, `footer-counter-hidden`, `states-*` |
+| `preview/UX-002-business-card.html`, `src/business-card.html`, `png/business-card-*` | Business mode draft (proposal, see Business mode below). Single-file preview; CSS lives inside the draft until approved |
 | `build.mjs`, `export.mjs` | Rebuild HTML from `src/`, re-export PNGs (see `notes.md`) |
 
 ## Page structure and heading outline
@@ -64,7 +65,7 @@ Sizes in px at 16px root. All colors and durations are tokens.
 - Data is drawn as SVG or elements at build time (D-09); the mockup uses the public daily counts from the owner's GitHub profile plus a private top-up so the year totals 826. The real feed must include private contributions (token, see `pm-note.md`).
 
 ### Projects: item (D-08)
-- Bento grid (row 61): max width 56rem, centered, two equal columns, gap 16. Cell: `surface`, 1px border, radius 12, padding 24, gap 8, `--shadow-sm`, no hover effect. Row 1: FlakeLens spans both columns as a grid `5fr 7fr`, text left (name 25 / 600), screenshot right (`assets/images/flakelens.webp`, 1400 wide, 1px border, radius 8, user-supplied, `alt` describes the home screen). Row 2: two equal cells, Cura, and one Coming soon cell holding QAEOps and Prodctv split by a 1px divider, rows evenly sized. Below 721px: one column, screenshot first. Tech stack: 32px tiles (18px logo), gap 6; FlakeLens shows Playwright (to confirm), Cura shows Playwright and TypeScript.
+- Bento grid (rows 61 and 63, D-42): max width 56rem, centered, two equal columns, gap 16. Cell: `surface`, 1px border, radius 12, padding 24, gap 8, `--shadow-sm`, no hover effect. Row 1: FlakeLens spans both columns as a grid `5fr 7fr` (gap 24), text left (name 25 / 600), screenshot right (`assets/images/flakelens.webp`, 1400 wide, 1px border, radius 8, user-supplied, `alt` describes the home screen). Row 2: Cura in the left cell; the right column stacks two separate cells, QAEOps then Prodctv, in a two-row grid (rows evenly sized, gap 16); each is its own card with the same cell style. Below 721px: one column, screenshot first, then Cura, QAEOps, Prodctv. Tech stack: 32px tiles (18px logo), gap 6; FlakeLens shows Playwright (to confirm), Cura shows Playwright and TypeScript.
 - Head: name 20 / 600 left, status right (stays on one row at every width). Description muted. No repo or demo links. FlakeLens: the name is a link (new tab, hidden text) and the whole title row is the click target (`::after` fill), inherits text color, hover shifts to accent, no underline, no arrow icon. Entries: FlakeLens (Ongoing), Cura Playwright Automation Framework (Ongoing), QAEOps and Prodctv (Coming soon, text "More details coming soon.").
 - Status: plain text, 13 / 600, no border, no dot. "Ongoing": accent. "Coming soon": muted. The words carry the meaning, not the color.
 - Long names wrap.
@@ -78,6 +79,19 @@ Sizes in px at 16px root. All colors and durations are tokens.
 ### Footer
 - Top border 1px, padding 24, 13px muted. "CMV © 2026" centered (three-column grid, text in the middle column). Min height 44.
 - Viewer counter (DEV-005, D-12): removed from the page for now. Styles stay in `components.css` for when it returns: 8px accent dot, "N viewing now", live region on the number only, dot pulse 2.4s (the only looping animation, off under reduced motion), render nothing when hidden.
+
+### Business mode (proposal, not approved for build; row 62)
+Status: design draft only. The user asked for a dev ticket to be drafted; development has not started. Open `preview/UX-002-business-card.html`. Frames: `png/business-card-{portfolio,front,back}-{1440,375}-{light,dark}.png`.
+- **Button:** second icon button in the nav, left of the theme button. Same 44px round target and 20px icon, no border, no fill. Icon `ui/id-card.svg` (Lucide). Default text color; hover and mode-on use accent. Tooltip on hover and keyboard focus (`--color-tooltip-*`, 13px, 150ms), anchored under the button, right aligned. Label "Switch to business mode" / "Switch to portfolio mode" (like the theme button; no `aria-pressed`). Tooltip text "Business mode" / "Portfolio mode".
+- **Mode on:** nav keeps only the business button and the theme button, right aligned. The CMV wordmark, section links and menu button hide (the business button returns to the portfolio). The page shows one centered card; all sections, the graph and the footer are hidden.
+- **Card:** width `min(56rem, 100%)`, ratio 7:4 (3:4 below 760px). Faces use `surface`, 1px `border`, radius 12, `--shadow-md`. The back uses the same colors as the front in light and dark.
+- **Front (hero banner):** small "CMV" mark top left (13 / 700, tracking 0.1em, muted), header (28 to 39px, 700), sub header (22 / 600, accent), portrait (`portrait.webp`, 38% column, vertically centered on the text, 32px of card padding to its right; on mobile 62% wide, right aligned with 16px to its right, below the text). No intro paragraph, no closing line. Flip icon bottom left, accent, no label. The whole card is the click target (transparent full-size button, label "Flip the card to show contact details"). Hover mirrors the icon.
+- **Back (contact page):** top row "CMV" mark left, "ISTQB CTFL | SQA Engineer" right (13px, muted). Middle: contact line "For any testing automation related roles, feel free to reach out." (24 to 39px, 700) with the CTFL badge to its right (`assets/images/istqb-ctfl.png`, transparent, the same width as the front portrait through one shared `--media-w` on the card: 38% of the content width on desktop, 62% on portrait phones, where the badge is then scaled to 85%, centered, and sits low, close to the LinkedIn row; 5% right padding on desktop). Bottom row: LinkedIn logo plus `linkedin.com/in/clffmv` as one link (16 / 600, text color, no underline on hover, hover turns accent, new tab with hidden text), and a flip icon button bottom right (44px target, accent, label "Flip the card back to the front").
+- **Flip:** `rotateY(180deg)` on the card inner, 700ms `--ease`, perspective 1800px, `backface-visibility: hidden`. Reduced motion (media query or `data-motion="reduce"`): no turn, 150ms cross-fade. The hidden face is `inert`.
+- **Click and keys:** front: the whole card flips. Back: the whole card flips back except the LinkedIn link. Enter or Space on the focused front button flips; Esc on the back flips back. Focus moves to the control on the new face. Leaving business mode resets to the front.
+- **Responsive:** both faces sit in one grid cell, so the card grows taller than its ratio when content needs room (no clipping at any size). Width is `min(56rem, 100%)`, capped by viewport height (`max(36rem, (100svh - 64px - 64px) * 7/4)`). Portrait phones and small tablets (760px and below, portrait): 3:4 card, width `min(100%, 32rem, viewport-height cap)`, portrait image (85% of the shared media width) centered, 6px lower than the CTFL badge on the back (card padding + 44px + 16px + 22px above the card bottom), badge centered at the bottom of the back, 28px above the LinkedIn row block (the front portrait sits 6px lower), contact line at the top, 24px below the CMV and role row. Landscape phones (760px and below, landscape) keep the wide 7:4 layout at 36rem minimum, so the page scrolls a little (about 50px at 667x375). 380px and below: 16px card padding, header 24px, sub header 18px, contact line 20px, LinkedIn text 13px (wraps if needed). Checked at 320x568, 360x640, 390x844, 430x932, 600x900, 768x1024, 820x1180, 1024x768, 1280x800, 1920x1080, 667x375, 844x390: no horizontal overflow, nothing outside the card, no overlaps.
+- **Icons:** `ui/id-card.svg` (Lucide), `ui/flip.svg` (Eva, from the user). The LinkedIn glyph is the existing authored one.
+- **Decided (D-39, ticket DEV-008, development not started):** (1) every visit opens the portfolio; business mode is only an option the visitor clicks, with no localStorage and no URL flag (the `?mode=` and `?side=` query flags in the draft are review hooks only and must not ship); (2) the back stays LinkedIn only (D-03); (3) the back keeps the ISTQB CTFL badge and Role keeps the ASTQB seal. **Still open:** (4) "CTLF" in the request was read as CTFL; (5) no QR code is drawn; (6) the card back is not tested with a screen reader; (7) print or "save contact" is out of scope;
 
 ## Motion table
 
@@ -93,6 +107,8 @@ Sizes in px at 16px root. All colors and durations are tokens.
 | Graph cell hover | outline | none | none | hover |
 | Tooltip | opacity | 150ms | `--ease` | hover and focus |
 | Mobile menu | opacity, translateY -8px to 0, visibility | 250ms | `--ease` | button |
+| Business mode flip | transform rotateY 0 to 180deg | 700ms | `--ease` | card click, Enter, Space, flip button, Esc |
+| Business button tooltip | opacity, translateY 2px to 0 | 150ms | `--ease` | hover and focus |
 | Anchor jump | scroll position (`scroll-behavior`) | browser | smooth | nav click |
 
 Reduced motion: all durations 0ms, hero entrance and reveal off (content visible at once), smooth scroll off, dot static. Implemented by tokens plus `prefers-reduced-motion`; `data-motion="reduce"` forces it.
@@ -110,6 +126,10 @@ Reduced motion: all durations 0ms, hero entrance and reveal off (content visible
 | Graph total | 826 contributions in the last year |
 | Graph empty | Contribution data is unavailable right now. See activity on GitHub |
 | Contact | For any testing automation related roles, feel free to reach out on LinkedIn. |
+| Business button | Switch to business mode / Switch to portfolio mode; tooltip Business mode / Portfolio mode |
+| Card front | Beyond the Build. / Building software. Automating quality. |
+| Card back | ISTQB CTFL \| SQA Engineer / For any testing automation related roles, feel free to reach out. / linkedin.com/in/clffmv |
+| Card flip controls | Flip the card to show contact details / Flip the card back to the front |
 | Disabled Verify | Verify (no link yet; no card uses it now) |
 
 Content is the user's own except the portrait alt text, which needs the real name. Graph data is an approximation (see Projects).
@@ -122,3 +142,4 @@ Content is the user's own except the portrait alt text, which needs the real nam
 - Respect `prefers-color-scheme` and `prefers-reduced-motion`. Theme is set before paint.
 - Graph is one tab stop with arrow-key navigation (do not make 371 tab stops).
 - Lighthouse mobile 95+ budget: no images beyond provider logos, fonts limited to three Latin woff2 files (preload the 400 and 700), icons inline, no runtime third-party requests.
+- Business mode: the flip is a real button on each face (the front one covers the card), the hidden face is `inert`, focus follows the flip, Esc flips back, reduced motion cross-fades. The LinkedIn link names the new tab for screen readers. Back text uses the text and muted colors on `surface`, which already pass AA.
