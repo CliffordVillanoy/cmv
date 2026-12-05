@@ -1,0 +1,369 @@
+/* Business mode card (DEV-008). Ported from docs/design/UX-002/src/business-card.html. Tokens only; no phone tilt (follow-up ticket). */
+
+.bc-stage {
+  min-height: calc(100svh - var(--nav-height));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--gutter) var(--space-5);
+}
+.bc {
+  --room: calc(100svh - var(--nav-height) - var(--space-6));
+  width: min(56rem, 100%, max(36rem, calc(var(--room) * 7 / 4)));
+  perspective: 1800px;
+}
+.bc-inner {
+  --media-w: calc((100cqw - 5rem) * 0.38); /* sizes the front portrait and the back badge alike */
+  container-type: inline-size;
+  display: grid;
+  aspect-ratio: 7 / 4;
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease);
+}
+.bc[data-side="back"] .bc-inner {
+  transform: rotateY(180deg);
+}
+/* Both faces share one grid cell, so the card grows when content needs room. */
+.bc-face {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  min-height: min-content;
+  border-radius: var(--radius);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--color-surface);
+}
+
+/* front: the hero banner */
+.bc-front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  align-items: center;
+  padding-left: var(--space-5);
+  padding-right: var(--space-4);
+}
+.bc-copy {
+  min-width: 0;
+}
+.bc-mark {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-5);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wordmark);
+  color: var(--color-muted);
+}
+.bc-front h1 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.4375rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-hero);
+  line-height: var(--lh-tight);
+  margin-bottom: var(--space-2);
+}
+.bc-title {
+  font-size: 1.375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-heading);
+  margin-bottom: var(--space-2);
+}
+.bc-portrait {
+  align-self: center;
+  width: var(--media-w);
+  height: auto;
+  display: block;
+}
+.bc-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.bc-hit:focus-visible {
+  outline: none;
+}
+.bc-front:has(.bc-hit:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.bc-chip {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-4);
+  display: inline-flex;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+.bc-chip svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--dur-slow) var(--ease);
+}
+.bc-front:has(.bc-hit:hover) .bc-chip svg {
+  transform: scaleX(-1);
+}
+
+/* back: the contact page */
+.bc-back {
+  cursor: pointer;
+  transform: rotateY(180deg);
+  color: var(--color-text);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  padding: var(--space-5);
+}
+.bc-top {
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wordmark);
+  font-weight: var(--fw-bold);
+}
+.bc-top span:last-child {
+  letter-spacing: 0;
+  font-weight: var(--fw-semibold);
+}
+.bc-mid {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-right: clamp(1rem, 5%, 3rem);
+}
+.bc-back h2 {
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4375rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-hero);
+  line-height: 1.15;
+  max-width: 22ch;
+}
+.bc-badge {
+  flex: 0 0 var(--media-w);
+  width: var(--media-w);
+  aspect-ratio: 1;
+  display: block;
+}
+.bc-badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.bc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.bc-link {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--target-min);
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+.bc-link:hover {
+  color: var(--color-accent);
+}
+.bc-icon {
+  display: inline-flex;
+}
+.bc-link .bc-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.bc-flip {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.bc-flip .bc-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .bc {
+    width: min(100%, 32rem, max(16rem, calc(var(--room) * 3 / 4)));
+  }
+  .bc-inner {
+    aspect-ratio: 3 / 4;
+    --media-w: calc((100cqw - 3rem) * 0.62);
+    --face-pad: var(--space-3);
+  }
+  .bc-front {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding: var(--space-5) var(--space-3) 0;
+  }
+  .bc-mark {
+    left: var(--space-3);
+    top: var(--space-3);
+  }
+  .bc-copy {
+    padding-top: var(--space-2);
+  }
+  .bc-portrait {
+    width: calc(var(--media-w) * 0.85);
+    justify-self: center;
+    align-self: end;
+    margin-bottom: calc(var(--face-pad) + var(--target-min) + var(--space-2) + 1.375rem);
+  }
+  .bc-chip {
+    left: var(--space-3);
+    bottom: var(--space-3);
+  }
+  .bc-back {
+    padding: var(--space-3);
+  }
+  .bc-top {
+    flex-wrap: wrap;
+  }
+  .bc-link {
+    font-size: 0.8125rem;
+    gap: 8px;
+  }
+  .bc-link .bc-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .bc-mid {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: var(--space-3);
+    padding: var(--space-3) 0 var(--space-2);
+  }
+  .bc-badge {
+    flex: none;
+    align-self: center;
+    width: calc(var(--media-w) * 0.85);
+    margin-bottom: 1.75rem;
+  }
+}
+@media (max-width: 380px) {
+  .bc-inner {
+    --media-w: calc((100cqw - 2rem) * 0.62);
+    --face-pad: var(--space-2);
+  }
+  .bc-front {
+    padding-inline: var(--space-2);
+  }
+  .bc-mark {
+    left: var(--space-2);
+  }
+  .bc-chip {
+    left: var(--space-2);
+  }
+  .bc-back {
+    padding: var(--space-2);
+  }
+  .bc-front h1 {
+    font-size: 1.5rem;
+  }
+  .bc-title {
+    font-size: 1.125rem;
+  }
+  .bc-back h2 {
+    font-size: 1.25rem;
+  }
+  .bc-link {
+    font-size: var(--fs-xs);
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .bc-foot {
+    gap: var(--space-1);
+  }
+}
+@media (max-height: 520px) {
+  .bc-stage {
+    padding-block: var(--space-2);
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .bc-inner {
+    --media-w: calc((100cqw - 3.5rem) * 0.38);
+  }
+  .bc-front {
+    padding-left: var(--space-4);
+    padding-right: var(--space-3);
+  }
+  .bc-back {
+    padding: var(--space-4);
+  }
+  .bc-mark {
+    left: var(--space-4);
+    top: var(--space-3);
+  }
+  .bc-chip {
+    left: var(--space-4);
+    bottom: var(--space-3);
+  }
+}
+
+/* Reduced motion (media query or data-motion="reduce"): no 3D turn, faces cross-fade in 150ms. */
+@media (prefers-reduced-motion: reduce) {
+  .bc-inner {
+    transition: none;
+    transform: none !important;
+  }
+  .bc-face {
+    transition: opacity 150ms linear;
+  }
+  .bc-back {
+    transform: none;
+    opacity: 0;
+  }
+  .bc[data-side="back"] .bc-back {
+    opacity: 1;
+  }
+  .bc[data-side="back"] .bc-front {
+    opacity: 0;
+  }
+}
+:root[data-motion="reduce"] .bc-inner {
+  transition: none;
+  transform: none !important;
+}
+:root[data-motion="reduce"] .bc-face {
+  transition: opacity 150ms linear;
+}
+:root[data-motion="reduce"] .bc-back {
+  transform: none;
+  opacity: 0;
+}
+:root[data-motion="reduce"] .bc[data-side="back"] .bc-back {
+  opacity: 1;
+}
+:root[data-motion="reduce"] .bc[data-side="back"] .bc-front {
+  opacity: 0;
+}

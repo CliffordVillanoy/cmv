@@ -5,6 +5,8 @@ Shared SVG icons for the portfolio. Design mockups and the site read from here.
 | Folder | Content | Source | License |
 |---|---|---|---|
 | `ui/` | sun, moon, menu, x, external-link, chevron-down, mail, check | Lucide (`lucide-static` 1.85.0) | ISC, see `LICENSE-lucide.txt` |
+| `ui/` | flip | Eva Icons `flip-2-outline` via SVG Repo | MIT |
+| `ui/` | linkedin | Authored glyph in the Lucide stroke style (no free set ships a LinkedIn mark) | Project-authored |
 | `ui/` | github, gmail (single color, `currentColor`) | Simple Icons 16.39.0 | CC0 1.0 |
 | `tech/` | playwright, typescript, postman, katalon, gitlab, jira, jira-xray, jira-xray-icon, confluence, github, laravel, vscode | Iconify `logos` set (gilbarbara/logos) | CC0 1.0 |
 | `tech/` | testrail | Devicon 2.18.0 `testrail-original` | MIT |

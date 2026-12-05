@@ -1,6 +1,7 @@
 // All page content lives here (D-04, D-26). Sections read it; components hold no copy except fixed labels.
 // Ported from docs/design/UX-002/src/page.html. Logo keys name files in src/assets/icons (checked by a test).
 import flakelens from "@/assets/images/flakelens.webp";
+import istqbBadge from "@/assets/images/istqb-ctfl.png";
 
 export interface TechItem {
   name: string;
@@ -53,6 +54,16 @@ export interface Contact {
   after: string;
 }
 
+/** Back of the business card (business mode). The front reuses `hero`. */
+export interface BusinessCard {
+  role: string;
+  contactLine: string;
+  /** Shown on the LinkedIn link; the URL is `contact.linkUrl`. */
+  linkLabel: string;
+  /** Missing: the contact line takes the full width. */
+  badge?: { src: string; alt: string; width: number; height: number };
+}
+
 export interface SiteContent {
   hero: Hero;
   experience: Experience[];
@@ -62,6 +73,7 @@ export interface SiteContent {
   comingSoon: Project[];
   about: string;
   contact: Contact;
+  business: BusinessCard;
   footer: string;
   /** Profile URL; the graph links here when its data is unavailable (D-25). */
   github: string;
@@ -236,6 +248,17 @@ export const site: SiteContent = {
     linkLabel: "LinkedIn",
     linkUrl: "https://www.linkedin.com/in/clffmv/",
     after: ".",
+  },
+  business: {
+    role: "ISTQB CTFL | SQA Engineer",
+    contactLine: "For any testing automation related roles, feel free to reach out.",
+    linkLabel: "linkedin.com/in/clffmv",
+    badge: {
+      src: istqbBadge,
+      alt: "ISTQB Certified Tester Foundation Level badge",
+      width: 525,
+      height: 530,
+    },
   },
   footer: "CMV © 2026",
   github: "https://github.com/cliffordvillanoy",
