@@ -13,7 +13,7 @@ export default function Contact() {
           href={linkUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary underline decoration-1 underline-offset-[0.25em] hover:decoration-2"
+          className="text-primary no-underline hover:underline hover:underline-offset-[0.25em]"
         >
           {linkLabel}
           <span className="sr-only"> (opens in a new tab)</span>
