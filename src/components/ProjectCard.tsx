@@ -34,14 +34,12 @@ function Item({ project, lead }: { project: Project; lead: boolean }) {
               name
             )}
           </h3>
-          <span
-            className={cn(
-              "shrink-0 text-(length:--fs-xs) leading-[1.6] font-semibold whitespace-nowrap",
-              status === "Ongoing" ? "text-primary" : "text-muted-foreground",
-            )}
-          >
-            {status}
-          </span>
+          {/* Coming soon cards say so in their description, so no badge. */}
+          {status === "Ongoing" && (
+            <span className="shrink-0 text-(length:--fs-xs) leading-[1.6] font-semibold whitespace-nowrap text-primary">
+              {status}
+            </span>
+          )}
         </div>
         <p className="text-(length:--fs-sm) text-muted-foreground">{description}</p>
         {tech && <TechStack items={tech} size="sm" />}

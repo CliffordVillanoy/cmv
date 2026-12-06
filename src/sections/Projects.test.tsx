@@ -40,7 +40,8 @@ describe("bento grid", () => {
       [prod, "Prodctv"],
     ] as const) {
       expect(within(cell).getByRole("heading", { level: 3 }).textContent).toBe(name);
-      expect(within(cell).getByText("Coming soon")).toBeTruthy();
+      expect(within(cell).getByText(/coming soon/i).tagName).toBe("P"); // description only, no status badge
+      expect(cell.querySelectorAll("span")).toHaveLength(0);
     }
     // Coming soon cells share the right column, stacked; no divider inside a cell.
     expect(qae.parentElement).toBe(prod.parentElement);
