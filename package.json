@@ -14,8 +14,8 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.86.0",
-    "radix-ui": "^1.8.1",
+    "lucide-react": "^1.88.0",
+    "radix-ui": "^1.8.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3"
@@ -34,7 +34,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
